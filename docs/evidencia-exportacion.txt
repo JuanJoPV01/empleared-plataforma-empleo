@@ -1,0 +1,2 @@
+[OK] Compilacion terminada. Clases en out\
+Diagramas y datos del informe exportados en docs/.

@@ -1,0 +1,240 @@
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 38 vértices y 80 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+=== Catálogo jerárquico de EmpleaRed ===
+[PLATAFORMA] Catálogo EmpleaRed (PLA-001)
+|-- [SECTOR] Tecnología (SEC-TI)
+|   |-- [ÁREA] Desarrollo de Software (ARE-TI-DES)
+|   |   |-- [CARGO] Desarrollador Backend (CAR-TI-BACK)
+|   |   |   |-- [VACANTE] Desarrollador Java Senior (VAC-001) | Híbrida | $8.500.000 | 5 años de experiencia
+|   |   |   `-- [VACANTE] Desarrollador Full Stack (VAC-002) | Remota | $7.200.000 | 3 años de experiencia
+|   |   `-- [CARGO] Ingeniero de Datos (CAR-TI-DATOS)
+|   |       `-- [VACANTE] Ingeniero de Datos (VAC-003) | Híbrida | $8.000.000 | 4 años de experiencia
+|   `-- [ÁREA] Ciberseguridad (ARE-TI-CIBER)
+|       |-- [CARGO] Analista SOC (CAR-TI-SOC)
+|       |   `-- [VACANTE] Analista SOC N2 (VAC-004) | Presencial | $6.800.000 | 3 años de experiencia
+|       `-- [CARGO] Pentester (CAR-TI-PENTEST)
+|           `-- [VACANTE] Pentester Web (VAC-005) | Remota | $7.500.000 | 3 años de experiencia
+|-- [SECTOR] Salud (SEC-SAL)
+|   |-- [ÁREA] Enfermería (ARE-SAL-ENF)
+|   |   `-- [CARGO] Enfermero Asistencial (CAR-SAL-ENF)
+|   |       `-- [VACANTE] Enfermero UCI (VAC-006) | Presencial | $4.200.000 | 2 años de experiencia
+|   `-- [ÁREA] Medicina (ARE-SAL-MED)
+|       `-- [CARGO] Médico General (CAR-SAL-MED)
+|           `-- [VACANTE] Médico General Urgencias (VAC-007) | Presencial | $9.000.000 | 3 años de experiencia
+|-- [SECTOR] Finanzas (SEC-FIN)
+|   |-- [ÁREA] Riesgo (ARE-FIN-RIESGO)
+|   |   `-- [CARGO] Analista de Riesgo (CAR-FIN-RIESGO)
+|   |       `-- [VACANTE] Analista de Riesgo Crediticio (VAC-008) | Híbrida | $6.500.000 | 3 años de experiencia
+|   `-- [ÁREA] Auditoría (ARE-FIN-AUD)
+|       `-- [CARGO] Auditor Interno (CAR-FIN-AUD)
+|           `-- [VACANTE] Auditor Interno Senior (VAC-009) | Híbrida | $7.000.000 | 5 años de experiencia
+`-- [SECTOR] Educación (SEC-EDU)
+    |-- [ÁREA] Docencia (ARE-EDU-DOC)
+    |   `-- [CARGO] Docente (CAR-EDU-DOC)
+    |       |-- [VACANTE] Docente de Matemáticas (VAC-010) | Presencial | $4.500.000 | 2 años de experiencia
+    |       `-- [VACANTE] Docente de Física (VAC-011) | Presencial | $4.500.000 | 2 años de experiencia
+    `-- [ÁREA] Coordinación Académica (ARE-EDU-COORD)
+        `-- [CARGO] Coordinador Académico (CAR-EDU-COORD)
+            `-- [VACANTE] Coordinador Académico (VAC-012) | Híbrida | $5.800.000 | 4 años de experiencia
+
+Nodos: 35 | Altura (aristas): 4 | Niveles (raíz = 0): 5 | Hojas: 12
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 38 vértices y 80 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+=== Recorrido BFS (anchura) ===
+ID del vértice inicial: BFS desde [Candidato] Ana Torres (CAN-001)
+Estrategia: cola FIFO. Primero se visitan los vértices a distancia 1, luego los de distancia 2, y así sucesivamente.
+
+Nivel 0 (1 vértices):
+  - [Candidato] Ana Torres (CAN-001)
+
+Nivel 1 (7 vértices):
+  - [Competencia] Java (COM-001)
+  - [Competencia] Spring Boot (COM-002)
+  - [Competencia] SQL (COM-003)
+  - [Competencia] Comunicación (COM-015)
+  - [Vacante] Desarrollador Java Senior (VAC-001)
+  - [Vacante] Desarrollador Full Stack (VAC-002)
+  - [Candidato] Carlos Méndez (CAN-002)
+
+Nivel 2 (6 vértices):
+  - [Vacante] Ingeniero de Datos (VAC-003)
+  - [Vacante] Analista SOC N2 (VAC-004)
+  - [Vacante] Analista de Riesgo Crediticio (VAC-008)
+  - [Vacante] Auditor Interno Senior (VAC-009)
+  - [Competencia] Python (COM-004)
+  - [Candidato] Laura Gómez (CAN-003)
+
+Nivel 3 (3 vértices):
+  - [Vacante] Pentester Web (VAC-005)
+  - [Competencia] Análisis de datos (COM-005)
+  - [Candidato] Diego Ramírez (CAN-004)
+
+Nivel 4 (1 vértices):
+  - [Competencia] Ciberseguridad (COM-006)
+
+Orden completo: Ana Torres (CAN-001) -> Java (COM-001) -> Spring Boot (COM-002) -> SQL (COM-003) -> Comunicación (COM-015) -> Desarrollador Java Senior (VAC-001) -> Desarrollador Full Stack (VAC-002) -> Carlos Méndez (CAN-002) -> Ingeniero de Datos (VAC-003) -> Analista SOC N2 (VAC-004) -> Analista de Riesgo Crediticio (VAC-008) -> Auditor Interno Senior (VAC-009) -> Python (COM-004) -> Laura Gómez (CAN-003) -> Pentester Web (VAC-005) -> Análisis de datos (COM-005) -> Diego Ramírez (CAN-004) -> Ciberseguridad (COM-006)
+Visitados: 18 de 38 vértices.
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 38 vértices y 80 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+=== Compatibilidad candidato-vacante ===
+ID de la vacante: Vacante: Desarrollador Java Senior
+Fórmula: promedio del nivel alcanzado frente al nivel exigido en cada competencia; una competencia ausente aporta 0.
+
+#    Candidato                       %  Cubiertas   Nivel OK
+--------------------------------------------------------------------------
+1    Ana Torres                 100,0%       3/3        3/3 
+2    Carlos Méndez               60,0%       2/3        1/3 
+3    Sofía Herrera               53,3%       2/3        1/3 
+4    Andrés Peña                 33,3%       1/3        1/3 
+5    Laura Gómez                 33,3%       1/3        1/3 
+6    Diego Ramírez               25,0%       1/3        0/3 
+7    Camila Duarte                0,0%       0/3        0/3 
+8    Julián Ospina                0,0%       0/3        0/3 
+9    Miguel Castro                0,0%       0/3        0/3 
+10   Tomás Isaza                  0,0%       0/3        0/3 
+11   Valentina Ríos               0,0%       0/3        0/3 
+
+Mejor coincidencia: Ana Torres (100,0%).
+Candidatos evaluados: 11.
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 38 vértices y 80 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+=== Ciclos de recomendación ===
+[AVISO] Se detectaron 1 ciclo(s) en las relaciones RECOMIENDA.
+
+Ciclo 1:
+  Ana Torres (CAN-001) -> Carlos Méndez (CAN-002) -> Laura Gómez (CAN-003) -> Diego Ramírez (CAN-004) -> Ana Torres (CAN-001)
+
+La detección se limita a RECOMIENDA. Los ciclos competencia -> vacante -> competencia son estructurales y no representan un error de negocio.
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 38 vértices y 80 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+Gracias por usar EmpleaRed.

@@ -1,0 +1,108 @@
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 38 vértices y 80 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+=== Consultar conexiones y grado ===
+ID del vértice: Vértice: Ana Torres (CAN-001) [Candidato]
+Grado de salida: 7 | Grado de entrada: 1 | Grado total: 8
+Conexiones salientes:
+  -> Java (COM-001) [domina (nivel 5)]
+  -> Spring Boot (COM-002) [domina (nivel 4)]
+  -> SQL (COM-003) [domina (nivel 4)]
+  -> Comunicación (COM-015) [domina (nivel 4)]
+  -> Desarrollador Java Senior (VAC-001) [postula]
+  -> Desarrollador Full Stack (VAC-002) [postula]
+  -> Carlos Méndez (CAN-002) [recomienda]
+Conexiones entrantes:
+  <- Diego Ramírez (CAN-004) [recomienda]
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 38 vértices y 80 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+=== Consultar conexiones y grado ===
+ID del vértice: Vértice: Desarrollador Java Senior (VAC-001) [Vacante]
+Grado de salida: 0 | Grado de entrada: 4 | Grado total: 4
+Conexiones salientes:
+  (ninguna)
+Conexiones entrantes:
+  <- Ana Torres (CAN-001) [postula]
+  <- Java (COM-001) [habilita (nivel 5)]
+  <- Spring Boot (COM-002) [habilita (nivel 3)]
+  <- SQL (COM-003) [habilita (nivel 4)]
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 38 vértices y 80 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+Gracias por usar EmpleaRed.

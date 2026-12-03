@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>EmpleaRed — Informe del proyecto</title>
+<style>
+    @page {
+        size: A4 portrait;
+        margin: 17mm 16mm 15mm 16mm;
+    }
+    @page cover {
+        size: A4 portrait;
+        margin: 0;
+    }
+    @page landscape {
+        size: A4 landscape;
+        margin: 10mm 12mm;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+    html {
+        font-size: 10.8pt;
+    }
+    body {
+        margin: 0;
+        font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+        color: #1f2937;
+        line-height: 1.52;
+        background: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    p {
+        margin: 0 0 3.2mm 0;
+        text-align: justify;
+    }
+    h1, h2, h3, h4 {
+        color: #0f2a52;
+        line-height: 1.2;
+        margin: 0;
+    }
+    h1 {
+        font-size: 21pt;
+        margin-bottom: 5mm;
+        padding-bottom: 2.5mm;
+        border-bottom: 2.2pt solid #1d4ed8;
+    }
+    h2 {
+        font-size: 14pt;
+        margin: 7mm 0 3mm 0;
+        padding-left: 3mm;
+        border-left: 4pt solid #1d4ed8;
+    }
+    h3 {
+        font-size: 11.8pt;
+        margin: 5mm 0 2mm 0;
+        color: #1e3a8a;
+    }
+    h4 {
+        font-size: 10.8pt;
+        margin: 4mm 0 1.5mm 0;
+    }
+    ul, ol {
+        margin: 0 0 3.2mm 0;
+        padding-left: 6mm;
+    }
+    li {
+        margin-bottom: 1.2mm;
+    }
+    code {
+        font-family: "Cascadia Mono", "Consolas", monospace;
+        font-size: 0.92em;
+        color: #0f3d6e;
+        background: #eef4fb;
+        padding: 0.2mm 1mm;
+        border-radius: 1.5mm;
+    }
+    pre {
+        font-family: "Cascadia Mono", "Consolas", monospace;
+        font-size: 8.1pt;
+        line-height: 1.38;
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 4mm 4.5mm;
+        border-radius: 2.5mm;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        margin: 2.5mm 0 4mm 0;
+        page-break-inside: avoid;
+    }
+    pre .c {
+        color: #93c5fd;
+    }
+    pre .k {
+        color: #fca5a5;
+    }
+    .section {
+        break-before: page;
+        page-break-before: always;
+    }
+    .no-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    .small {
+        font-size: 8.8pt;
+    }
+    .muted {
+        color: #64748b;
+    }
+    .lead {
+        font-size: 11.8pt;
+        color: #334155;
+        border-left: 3.5pt solid #93c5fd;
+        padding-left: 4mm;
+        margin: 4mm 0 5mm 0;
+    }
+    .callout {
+        background: #eff6ff;
+        border: 0.8pt solid #bfdbfe;
+        border-left: 4pt solid #2563eb;
+        border-radius: 2mm;
+        padding: 3.5mm 4mm;
+        margin: 4mm 0;
+        break-inside: avoid;
+    }
+    .callout strong {
+        color: #1e3a8a;
+    }
+    .warning {
+        background: #fff7ed;
+        border-color: #fed7aa;
+        border-left-color: #ea580c;
+    }
+    .ok {
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+        border-left-color: #16a34a;
+    }
+    .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4mm;
+        margin: 3mm 0;
+    }
+    .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3mm;
+        margin: 3mm 0;
+    }
+    .card {
+        background: #f8fafc;
+        border: 0.8pt solid #dbe4ef;
+        border-radius: 2.5mm;
+        padding: 3.5mm;
+        break-inside: avoid;
+    }
+    .card .num {
+        font-size: 20pt;
+        font-weight: 700;
+        color: #1d4ed8;
+        line-height: 1;
+        margin-bottom: 1.5mm;
+    }
+    .card .label {
+        font-size: 8.6pt;
+        color: #475569;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 3mm 0 4mm 0;
+        font-size: 8.7pt;
+        line-height: 1.35;
+    }
+    thead {
+        display: table-header-group;
+    }
+    th {
+        background: #12325f;
+        color: #ffffff;
+        text-align: left;
+        padding: 2.2mm 2mm;
+        border: 0.6pt solid #12325f;
+        font-weight: 600;
+    }
+    td {
+        padding: 1.9mm 2mm;
+        border: 0.6pt solid #d5dfeb;
+        vertical-align: top;
+    }
+    tbody tr:nth-child(even) {
+        background: #f5f8fc;
+    }
+    tr {
+        page-break-inside: avoid;
+    }
+    .table-compact {
+        font-size: 8.2pt;
+    }
+    .table-compact td, .table-compact th {
+        padding: 1.5mm 1.7mm;
+    }
+    figure {
+        margin: 4mm 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        text-align: center;
+    }
+    figure img {
+        max-width: 100%;
+        height: auto;
+        border: 0.7pt solid #cbd5e1;
+        border-radius: 1.5mm;
+    }
+    figcaption {
+        font-size: 8.6pt;
+        color: #475569;
+        margin-top: 2mm;
+        text-align: center;
+        font-style: italic;
+    }
+    .figura-paisaje {
+        page: landscape;
+        break-before: page;
+        page-break-before: always;
+        text-align: center;
+        margin: 0;
+    }
+    .figura-paisaje h2 {
+        margin-top: 0;
+        border-left: 0;
+        text-align: left;
+        padding-left: 0;
+        font-size: 14pt;
+        margin-bottom: 2mm;
+    }
+    .figura-paisaje img {
+        max-width: 100%;
+        max-height: 163mm;
+        width: auto;
+        height: auto;
+        border: 0.7pt solid #cbd5e1;
+        border-radius: 1.5mm;
+    }
+    .figura-paisaje figcaption {
+        margin-top: 2mm;
+        font-size: 8.8pt;
+    }
+    .cover {
+        page: cover;
+        width: 210mm;
+        height: 296.6mm;
+        overflow: hidden;
+        position: relative;
+        background: #0b1f3a;
+        color: #ffffff;
+        padding: 24mm 22mm 18mm 22mm;
+    }
+    .cover .brand {
+        font-size: 8.5pt;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #93c5fd;
+        font-weight: 600;
+    }
+    .cover h1 {
+        color: #ffffff;
+        border: 0;
+        font-size: 50pt;
+        letter-spacing: -0.03em;
+        margin: 10mm 0 2mm 0;
+        padding: 0;
+    }
+    .cover .subtitle {
+        font-size: 16pt;
+        line-height: 1.35;
+        color: #dbeafe;
+        max-width: 150mm;
+        margin-bottom: 10mm;
+    }
+    .cover .line {
+        width: 42mm;
+        height: 1.5mm;
+        background: #38bdf8;
+        margin: 8mm 0;
+    }
+    .cover .meta {
+        font-size: 9.5pt;
+        color: #bfdbfe;
+        line-height: 1.8;
+    }
+    .cover .meta strong {
+        color: #ffffff;
+    }
+    .cover .author {
+        position: absolute;
+        left: 22mm;
+        bottom: 30mm;
+        font-size: 10.5pt;
+        line-height: 1.75;
+        color: #e2e8f0;
+    }
+    .cover .author strong {
+        color: #ffffff;
+        font-size: 13pt;
+    }
+    .cover .footer {
+        position: absolute;
+        left: 22mm;
+        right: 22mm;
+        bottom: 14mm;
+        border-top: 0.6pt solid #31527d;
+        padding-top: 3mm;
+        font-size: 8pt;
+        color: #93c5fd;
+        display: flex;
+        justify-content: space-between;
+    }
+    .cover .motif {
+        position: absolute;
+        right: -28mm;
+        bottom: 38mm;
+        width: 150mm;
+        opacity: 0.28;
+    }
+    .toc {
+        column-count: 2;
+        column-gap: 10mm;
+        font-size: 9.2pt;
+        margin-top: 5mm;
+    }
+    .toc div {
+        break-inside: avoid;
+        margin-bottom: 2.2mm;
+        color: #334155;
+    }
+    .toc .n {
+        display: inline-block;
+        width: 8mm;
+        color: #1d4ed8;
+        font-weight: 700;
+    }
+    .flujo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3mm;
+        margin: 5mm 0;
+        break-inside: avoid;
+    }
+    .flujo .caja {
+        background: #eff6ff;
+        border: 1pt solid #93c5fd;
+        border-radius: 2mm;
+        padding: 3mm 4mm;
+        font-size: 8.8pt;
+        text-align: center;
+        min-width: 42mm;
+    }
+    .flujo .caja strong {
+        display: block;
+        color: #1e3a8a;
+        margin-bottom: 1mm;
+    }
+    .flujo .flecha {
+        font-size: 8.4pt;
+        color: #1d4ed8;
+        font-weight: 600;
+        text-align: center;
+    }
+    .resultado {
+        background: #0f172a;
+        color: #ffffff;
+        border-radius: 2.5mm;
+        padding: 5mm;
+        text-align: center;
+        margin: 4mm 0;
+        break-inside: avoid;
+    }
+    .resultado .grande {
+        font-size: 30pt;
+        font-weight: 700;
+        color: #4ade80;
+        line-height: 1.1;
+    }
+    .resultado .texto {
+        color: #cbd5e1;
+        font-size: 9.2pt;
+        margin-top: 1.5mm;
+    }
+    .dos-columnas {
+        columns: 2;
+        column-gap: 8mm;
+    }
+    .dos-columnas p, .dos-columnas li {
+        break-inside: avoid;
+    }
+    .anexo-lista {
+        font-size: 9pt;
+    }
+    .firma {
+        margin-top: 16mm;
+        border-top: 0.7pt solid #94a3b8;
+        width: 70mm;
+        padding-top: 2mm;
+        font-size: 8.6pt;
+        color: #475569;
+    }
+</style>
+</head>
+<body>
+
+<!-- ============================ PORTADA ============================ -->
+<div class="cover">
+    <div class="brand">Estructura de Datos · Unidad 4 · Caso 19</div>
+    <h1>EmpleaRed</h1>
+    <div class="subtitle">Plataforma de empleo con árbol general y grafo dirigido</div>
+    <div class="line"></div>
+    <div class="meta">
+        <strong>Proyecto:</strong> Plataforma de Empleo<br>
+        <strong>Asignatura:</strong> Estructura de Datos<br>
+        <strong>Lenguaje:</strong> Java 17+<br>
+        <strong>Año:</strong> 2026
+    </div>
+
+    <svg class="motif" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none" stroke="#7dd3fc" stroke-width="2">
+            <path d="M70 60 L210 90 L330 45 L470 100"/>
+            <path d="M70 60 L150 210 L300 180 L330 45"/>
+            <path d="M210 90 L260 250 L430 235 L470 100"/>
+            <path d="M150 210 L60 300"/>
+            <path d="M300 180 L430 235"/>
+            <path d="M260 250 L300 180"/>
+        </g>
+        <g fill="#38bdf8">
+            <circle cx="70" cy="60" r="12"/>
+            <circle cx="210" cy="90" r="9"/>
+            <circle cx="330" cy="45" r="10"/>
+            <circle cx="470" cy="100" r="12"/>
+            <circle cx="150" cy="210" r="9"/>
+            <circle cx="300" cy="180" r="11"/>
+            <circle cx="260" cy="250" r="9"/>
+            <circle cx="430" cy="235" r="10"/>
+            <circle cx="60" cy="300" r="8"/>
+        </g>
+    </svg>
+
+    <div class="author">
+        <strong>[NOMBRE COMPLETO DEL ESTUDIANTE]</strong><br>
+        Código: [CÓDIGO]<br>
+        [PROGRAMA ACADÉMICO]<br>
+        Docente: [NOMBRE DEL DOCENTE]<br>
+        [CIUDAD], [FECHA]
+    </div>
+
+    <div class="footer">
+        <span>Informe de proyecto</span>
+        <span>github.com/JuanJoPV01/empleared-plataforma-empleo</span>
+    </div>
+</div>
+
+<!-- ============================ TABLA DE CONTENIDO ============================ -->
+<div class="section">
+    <h1>Contenido</h1>
+    <p class="lead">El informe documenta el diseño, la implementación y la verificación de EmpleaRed, una aplicación Java que integra un árbol general y un grafo dirigido para resolver el Caso 19 de la asignatura.</p>
+    <div class="toc">
+        <div><span class="n">01</span>Introducción</div>
+        <div><span class="n">02</span>Objetivos</div>
+        <div><span class="n">03</span>Descripción del problema</div>
+        <div><span class="n">04</span>Análisis de las estructuras</div>
+        <div><span class="n">05</span>Diseño del árbol</div>
+        <div><span class="n">06</span>Diseño del grafo</div>
+        <div><span class="n">07</span>Diagramas de las estructuras reales</div>
+        <div><span class="n">08</span>Desarrollo e implementación</div>
+        <div><span class="n">09</span>Pruebas y resultados</div>
+        <div><span class="n">10</span>Problemas y decisiones</div>
+        <div><span class="n">11</span>Logros de aprendizaje</div>
+        <div><span class="n">12</span>Conclusiones</div>
+        <div><span class="n">13</span>Referencias</div>
+        <div><span class="n">14</span>Enlaces y anexos</div>
+    </div>
+
+    <h2>Resumen ejecutivo</h2>
+    <p>EmpleaRed organiza las ofertas de empleo en una jerarquía de cinco niveles: plataforma, sector, área, cargo y vacante. La misma aplicación representa a candidatos, competencias y vacantes como vértices de una red dirigida, con relaciones tipadas que permiten consultar afinidades, rutas de talento y ciclos de recomendación.</p>
+    <p>El catálogo contiene 35 nodos, cinco niveles y doce vacantes hoja. La red contiene 38 vértices y 80 conexiones: 35 relaciones <code>DOMINA</code>, 26 <code>HABILITA</code>, 13 <code>POSTULA</code> y 6 <code>RECOMIENDA</code>. La implementación no usa librerías externas de árboles ni de grafos; incluye BFS con cola, DFS recursivo, reconstrucción de caminos, detección de ciclos y un cálculo de compatibilidad candidato-vacante.</p>
+    <div class="grid-3">
+        <div class="card"><div class="num">35</div><div class="label">nodos del árbol</div></div>
+        <div class="card"><div class="num">38</div><div class="label">vértices del grafo</div></div>
+        <div class="card"><div class="num">68/68</div><div class="label">verificaciones superadas</div></div>
+    </div>
+</div>
+
+<!-- ============================ 1. INTRODUCCIÓN ============================ -->
+<div class="section">
+    <h1>01. Introducción</h1>
+    <p>Las plataformas de empleo deben resolver dos problemas que tienen naturalezas distintas. Por un lado, necesitan organizar el catálogo de oportunidades de forma jerárquica: un sector agrupa áreas, un área agrupa cargos y un cargo puede tener varias vacantes. Por otro lado, necesitan representar las relaciones entre personas, habilidades y ofertas: un candidato domina ciertas competencias, una competencia habilita una vacante y un candidato puede postularse o recomendar a otro.</p>
+    <p>Intentar resolver ambos problemas con una sola estructura conduce a decisiones forzadas. Un árbol puede representar la jerarquía, pero no las múltiples conexiones cruzadas entre candidatos, competencias y vacantes. Un grafo puede representar esas conexiones, pero no expresa con claridad la relación de pertenencia exclusiva que existe entre un cargo y sus vacantes. Por esa razón, el proyecto integra dos estructuras: un árbol general para el catálogo y un grafo dirigido para la red de talento.</p>
+    <p>La aplicación se llama <strong>EmpleaRed</strong> y se desarrolló en Java 17 o superior, sin dependencias externas. El usuario interactúa mediante un menú de consola contextualizado: las opciones hablan de sectores, áreas, cargos, vacantes, candidatos, competencias y conexiones laborales, no de nodos y aristas genéricos. El sistema incluye datos de demostración, validaciones de integridad, pruebas automatizadas y generación de diagramas a partir de las estructuras reales.</p>
+    <p>El informe está dirigido a un lector que conoce los conceptos básicos de estructuras de datos, pero que necesita ver cómo se aplican en un caso concreto. Por eso cada decisión se justifica y cada resultado se contrasta con una ejecución real de la aplicación.</p>
+    <div class="callout">
+        <strong>Alcance.</strong> El proyecto cubre el diseño, la implementación, las pruebas y la documentación del Caso 19. No incluye persistencia en base de datos, interfaz web, autenticación ni despliegue en la nube; esas posibilidades se discuten como trabajo futuro en las conclusiones.
+    </div>
+</div>
+
+<!-- ============================ 2. OBJETIVOS ============================ -->
+<div class="section">
+    <h1>02. Objetivos</h1>
+    <h2>Objetivo general</h2>
+    <p>Desarrollar una aplicación Java que organice ofertas de empleo mediante un árbol general y represente las conexiones entre candidatos, competencias y vacantes mediante un grafo dirigido con listas de adyacencia, aplicando operaciones de inserción, búsqueda, modificación, eliminación, recorrido y análisis de rutas.</p>
+
+    <h2>Objetivos específicos</h2>
+    <ol>
+        <li>Modelar el catálogo de empleo con una jerarquía de al menos cinco niveles y quince nodos, donde no todos los nodos sean hijos directos de la raíz.</li>
+        <li>Implementar un árbol general con operaciones de inserción, búsqueda, modificación, eliminación con política documentada, consulta de hijos, padre, nivel y altura, dos recorridos y representación textual.</li>
+        <li>Implementar un grafo dirigido con listas de adyacencia, alta y baja de vértices y aristas, consulta de vecinos, verificación de conexión directa y grados de entrada y salida.</li>
+        <li>Implementar BFS con cola, DFS y al menos un problema real sobre el grafo: ruta más corta, detección de ciclos de recomendación y ranking de compatibilidad candidato-vacante.</li>
+        <li>Integrar ambas estructuras con una política de consistencia: una vacante del árbol es el mismo objeto que el vértice de la red, y la eliminación de un subárbol retira las vacantes y conexiones afectadas.</li>
+        <li>Construir un menú contextualizado que permita operar el sistema sin conocer detalles internos de las estructuras.</li>
+        <li>Verificar el comportamiento con datos reales, casos límite y situaciones de error, documentando valores esperados y obtenidos.</li>
+        <li>Publicar el código en un repositorio público con commits progresivos y elaborar un informe PDF con diagramas generados desde la aplicación.</li>
+    </ol>
+
+    <h2>Resultados esperados</h2>
+    <table>
+        <thead><tr><th>Resultado</th><th>Indicador de cumplimiento</th></tr></thead>
+        <tbody>
+            <tr><td>Catálogo jerárquico funcional</td><td>35 nodos, cinco niveles, doce vacantes hoja y recorridos completos.</td></tr>
+            <tr><td>Red de talento funcional</td><td>38 vértices, 80 aristas, grados, BFS, DFS, rutas y ciclos.</td></tr>
+            <tr><td>Integración consistente</td><td>Las doce vacantes del árbol coinciden con las doce vacantes del grafo.</td></tr>
+            <tr><td>Calidad verificable</td><td>68 verificaciones ejecutadas sin fallos y evidencia de consola.</td></tr>
+            <tr><td>Documentación reproducible</td><td>Repositorio público, scripts de compilación y PDF con diagramas reales.</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ============================ 3. PROBLEMA ============================ -->
+<div class="section">
+    <h1>03. Descripción del problema</h1>
+    <p>El Caso 19 solicita una plataforma de empleo que organice ofertas por sectores, áreas y cargos, y que represente las conexiones entre candidatos, competencias y vacantes. La plataforma debe permitir responder preguntas como: ¿qué vacantes existen en un área?, ¿qué candidatos dominan una competencia?, ¿qué competencias exige una vacante?, ¿qué candidato tiene mayor compatibilidad?, ¿existe una ruta entre un candidato y una vacante?, ¿hay recomendaciones circulares?</p>
+    <p>La primera pregunta es jerárquica: cada vacante pertenece a un cargo, cada cargo a un área, cada área a un sector y cada sector a la plataforma. La segunda pregunta es relacional: un candidato puede dominar varias competencias, una competencia puede habilitar varias vacantes y un candidato puede postularse a varias ofertas. No existe una única jerarquía que capture todas esas conexiones, porque un candidato no “pertenece” a una competencia ni una competencia “pertenece” a una vacante.</p>
+
+    <h2>3.1 Entidades del dominio</h2>
+    <table>
+        <thead><tr><th>Entidad</th><th>Rol en el sistema</th><th>Estructura</th></tr></thead>
+        <tbody>
+            <tr><td>Plataforma</td><td>Raíz del catálogo; agrupa todos los sectores.</td><td>Árbol</td></tr>
+            <tr><td>Sector</td><td>Agrupación de áreas productivas o de servicios.</td><td>Árbol</td></tr>
+            <tr><td>Área</td><td>Especialidad dentro de un sector.</td><td>Árbol</td></tr>
+            <tr><td>Cargo</td><td>Puesto genérico que agrupa vacantes.</td><td>Árbol</td></tr>
+            <tr><td>Vacante</td><td>Oferta concreta de empleo; pertenece al árbol y a la red.</td><td>Árbol y grafo</td></tr>
+            <tr><td>Candidato</td><td>Persona que busca empleo y tiene competencias.</td><td>Grafo</td></tr>
+            <tr><td>Competencia</td><td>Habilidad o conocimiento requerido por una vacante.</td><td>Grafo</td></tr>
+        </tbody>
+    </table>
+
+    <h2>3.2 Relaciones del grafo</h2>
+    <table>
+        <thead><tr><th>Relación</th><th>Origen</th><th>Destino</th><th>Significado</th><th>Nivel</th></tr></thead>
+        <tbody>
+            <tr><td><code>DOMINA</code></td><td>Candidato</td><td>Competencia</td><td>El candidato acredita la competencia.</td><td>1 a 5</td></tr>
+            <tr><td><code>HABILITA</code></td><td>Competencia</td><td>Vacante</td><td>La competencia es exigida por la vacante.</td><td>1 a 5</td></tr>
+            <tr><td><code>POSTULA</code></td><td>Candidato</td><td>Vacante</td><td>El candidato presenta su candidatura.</td><td>0</td></tr>
+            <tr><td><code>RECOMIENDA</code></td><td>Candidato</td><td>Candidato</td><td>Un candidato recomienda a otro.</td><td>0</td></tr>
+        </tbody>
+    </table>
+
+    <h2>3.3 Requisitos y correspondencia con la solución</h2>
+    <table class="table-compact">
+        <thead><tr><th>Requisito del caso</th><th>Cómo se cumple en EmpleaRed</th></tr></thead>
+        <tbody>
+            <tr><td>Árbol general de al menos 15 nodos, varios niveles y nodos que no sean hijos directos de la raíz.</td><td>Árbol de 35 nodos, cinco niveles (0 a 4) y cuatro sectores; las áreas, cargos y vacantes cuelgan en profundidad.</td></tr>
+            <tr><td>Grafo dirigido con listas de adyacencia, al menos 12 vértices y 18 conexiones.</td><td>38 vértices y 80 aristas almacenadas en <code>Map&lt;Vertice, List&lt;Arista&gt;&gt;</code>.</td></tr>
+            <tr><td>Operaciones del árbol: insertar, buscar, modificar, eliminar con política, hijos, padre, nivel, altura, dos recorridos y representación textual.</td><td>Implementadas en <code>ArbolGeneral</code>; se documenta la eliminación en cascada y se ofrecen preorden, postorden y por niveles.</td></tr>
+            <tr><td>Operaciones del grafo: agregar y quitar vértices y aristas, vecinos, conexión directa, grados, BFS con cola, DFS y un algoritmo real.</td><td>Implementadas en <code>GrafoDirigido</code>; se añaden ruta más corta, ciclos de recomendación y compatibilidad.</td></tr>
+            <tr><td>Separación de entidades, árbol, grafo, lógica de negocio e interacción.</td><td>Paquetes <code>dominio</code>, <code>arbol</code>, <code>grafo</code>, <code>servicio</code>, <code>consola</code> y <code>reporte</code>.</td></tr>
+            <tr><td>Menú con terminología del problema, no “agregar nodo” o “agregar arista”.</td><td>Opciones como “Registrar sector / área / cargo / vacante”, “Crear conexión laboral” y “Calcular compatibilidad”.</td></tr>
+            <tr><td>Datos con vértices de varias conexiones, rutas alternativas, camino de más de dos aristas, conexiones inexistentes y BFS/DFS diferentes.</td><td>El conjunto de demostración incluye todos esos casos; se verifican en la sección 9.</td></tr>
+            <tr><td>Repositorio público, commits progresivos, PDF y video individual.</td><td>Repositorio publicado; commits por etapa; este PDF; video pendiente de grabación y publicación.</td></tr>
+        </tbody>
+    </table>
+
+    <div class="callout warning">
+        <strong>Por qué no una sola estructura.</strong> Si todo se modelara como árbol, las relaciones muchos-a-muchos entre candidatos y competencias obligarían a duplicar candidatos en varias ramas. Si todo se modelara como grafo, se perdería la regla de pertenencia exclusiva que determina que una vacante tenga un único cargo padre. La solución usa cada estructura para el problema que mejor representa.
+    </div>
+</div>
+
+<!-- ============================ 4. ANÁLISIS ============================ -->
+<div class="section">
+    <h1>04. Análisis de las estructuras</h1>
+    <h2>4.1 El árbol general</h2>
+    <p>Un árbol es un conjunto de nodos con una relación padre-hijo acíclica. En un árbol general cada nodo puede tener cualquier número de hijos; no existe la restricción de dos hijos propia de un árbol binario. Esta característica es indispensable en el catálogo: un sector puede tener dos, tres o más áreas, y un área puede tener varios cargos.</p>
+    <p>La raíz representa la plataforma completa. Su nivel es 0. La altura se mide en aristas: un árbol con solo la raíz tiene altura 0, y el árbol de EmpleaRed tiene altura 4 porque la ruta más larga desde la raíz hasta una vacante contiene cuatro aristas. Los niveles del árbol son 0, 1, 2, 3 y 4; por eso se dice que tiene cinco niveles. Esta convención se mantiene en todo el código y en este informe.</p>
+    <p>Cada nodo almacena su dato, una referencia a su padre y una lista de hijos. La referencia al padre permite responder nivel, padre y ruta desde la raíz sin recorrer todo el árbol. La lista de hijos permite recorrer el subárbol y representarlo textualmente.</p>
+
+    <h2>4.2 El grafo dirigido</h2>
+    <p>Un grafo dirigido está formado por vértices y aristas con sentido. La dirección es esencial en este problema: que un candidato domine una competencia no significa que la competencia domine al candidato; que una competencia habilite una vacante no significa que la vacante habilite la competencia. También es importante que el grafo sea no ponderado para BFS y DFS, aunque las aristas <code>DOMINA</code> y <code>HABILITA</code> guarden un nivel de 1 a 5 como atributo del negocio.</p>
+    <p>La representación elegida es una lista de adyacencia: un mapa desde cada vértice hacia la lista de sus aristas salientes. Esta representación ocupa O(V + E) y permite recorrer los vecinos de un vértice en tiempo proporcional a su grado. Una matriz de adyacencia habría ocupado O(V²) y sería innecesaria para una red dispersa como esta.</p>
+    <table>
+        <thead><tr><th>Criterio</th><th>Matriz de adyacencia</th><th>Lista de adyacencia</th></tr></thead>
+        <tbody>
+            <tr><td>Memoria</td><td>O(V²)</td><td>O(V + E)</td></tr>
+            <tr><td>Consultar conexión directa</td><td>O(1)</td><td>O(grado del origen)</td></tr>
+            <tr><td>Recorrer vecinos</td><td>O(V)</td><td>O(grado del origen)</td></tr>
+            <tr><td>Recorrer todo el grafo</td><td>O(V²)</td><td>O(V + E)</td></tr>
+            <tr><td>Uso en EmpleaRed</td><td>No elegida: desperdicia memoria y no refleja la dispersión.</td><td>Elegida: 38 vértices y 80 aristas; los grados son pequeños.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>4.3 Integración de las dos estructuras</h2>
+    <p>La integración se apoya en una decisión simple: la vacante es un objeto compartido. El nodo del árbol y el vértice del grafo apuntan a la misma instancia de <code>Vacante</code>. Si se cambia el salario o el nombre de la vacante desde el catálogo, el cambio se observa inmediatamente en la red; si se elimina un cargo con sus vacantes, la red debe retirar esos vértices y todas sus aristas.</p>
+    <p>La clase <code>SistemaEmpleo</code> es la única que conoce ambas estructuras a la vez. El árbol y el grafo no se conocen entre sí; la lógica de negocio coordina las operaciones y valida la integridad. Esta separación evita dependencias circulares y permite probar cada estructura por separado.</p>
+    <div class="flujo">
+        <div class="caja"><strong>Árbol general</strong>Nodo VAC-001<br>Padre: CAR-TI-BACK</div>
+        <div class="flecha">misma instancia<br>de Vacante</div>
+        <div class="caja"><strong>Grafo dirigido</strong>Vértice VAC-001<br>Entrada: COM-001, COM-002, COM-003, CAN-001</div>
+    </div>
+    <p>La validación <code>validarIntegracion()</code> compara el conjunto de vacantes del árbol con el conjunto de vacantes de la red. Si falta una vacante en cualquiera de las dos estructuras, el sistema reporta la diferencia. Esta comprobación se ejecuta en las pruebas y en la opción 18 del menú.</p>
+
+    <h2>4.4 Operaciones y complejidad</h2>
+    <table class="table-compact">
+        <thead><tr><th>Estructura</th><th>Operación</th><th>Complejidad</th><th>Observación</th></tr></thead>
+        <tbody>
+            <tr><td>Árbol</td><td>Insertar</td><td>O(n)</td><td>Busca el padre y agrega al final de la lista de hijos.</td></tr>
+            <tr><td>Árbol</td><td>Buscar</td><td>O(n)</td><td>Recorrido preorden recursivo.</td></tr>
+            <tr><td>Árbol</td><td>Modificar</td><td>O(n)</td><td>Busca el nodo y modifica el objeto en sitio.</td></tr>
+            <tr><td>Árbol</td><td>Eliminar subárbol</td><td>O(n)</td><td>Recolecta el subárbol y lo desconecta.</td></tr>
+            <tr><td>Árbol</td><td>Nivel / padre</td><td>O(h)</td><td>Sube por las referencias de padre.</td></tr>
+            <tr><td>Árbol</td><td>Altura</td><td>O(n)</td><td>Recorre todos los descendientes.</td></tr>
+            <tr><td>Árbol</td><td>Recorridos</td><td>O(n)</td><td>Preorden, postorden y por niveles.</td></tr>
+            <tr><td>Grafo</td><td>Agregar vértice</td><td>O(1)</td><td>Inserta en el mapa y crea la lista vacía.</td></tr>
+            <tr><td>Grafo</td><td>Agregar arista</td><td>O(grado)</td><td>Verifica duplicados antes de insertar.</td></tr>
+            <tr><td>Grafo</td><td>Quitar vértice</td><td>O(V + E)</td><td>Retira sus aristas y las aristas entrantes de otros vértices.</td></tr>
+            <tr><td>Grafo</td><td>Quitar arista</td><td>O(grado)</td><td>Busca el destino en la lista saliente.</td></tr>
+            <tr><td>Grafo</td><td>Vecinos / conexión directa</td><td>O(grado)</td><td>Recorre la lista saliente.</td></tr>
+            <tr><td>Grafo</td><td>Grado de entrada</td><td>O(V + E)</td><td>Recorre todas las listas; aceptable para 38 vértices.</td></tr>
+            <tr><td>Grafo</td><td>BFS / DFS</td><td>O(V + E)</td><td>Usa cola en BFS y recursión en DFS.</td></tr>
+            <tr><td>Grafo</td><td>Ciclos de recomendación</td><td>O(V + E)</td><td>DFS de colores restringido a RECOMIENDA.</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ============================ 5. ÁRBOL ============================ -->
+<div class="section">
+    <h1>05. Diseño del árbol</h1>
+    <h2>5.1 Modelo jerárquico</h2>
+    <p>El catálogo se organiza en cinco tipos de elemento. La raíz es una <code>Plataforma</code>; sus hijos son <code>Sector</code>; los hijos de un sector son <code>Area</code>; los hijos de un área son <code>Cargo</code>; y los hijos de un cargo son <code>Vacante</code>. La validación de la relación jerárquica se realiza antes de insertar: no se permite, por ejemplo, un cargo colgado directamente de un sector.</p>
+    <table>
+        <thead><tr><th>Tipo</th><th>Prefijo de ID</th><th>Padre válido</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+            <tr><td>Plataforma</td><td>PLA</td><td>Ninguno (raíz)</td><td>PLA-001 · Catálogo EmpleaRed</td></tr>
+            <tr><td>Sector</td><td>SEC</td><td>Plataforma</td><td>SEC-TI · Tecnología</td></tr>
+            <tr><td>Área</td><td>ARE</td><td>Sector</td><td>ARE-TI-DES · Desarrollo de Software</td></tr>
+            <tr><td>Cargo</td><td>CAR</td><td>Área</td><td>CAR-TI-BACK · Desarrollador Backend</td></tr>
+            <tr><td>Vacante</td><td>VAC</td><td>Cargo</td><td>VAC-001 · Desarrollador Java Senior</td></tr>
+        </tbody>
+    </table>
+
+    <h2>5.2 Estructura del nodo</h2>
+    <p>El nodo es genérico y exige que el dato implemente <code>Identificable</code>, es decir, que tenga un identificador estable. La lista de hijos se encapsula y solo se modifica mediante los métodos del nodo. Esto evita que una clase externa rompa la relación padre-hijo.</p>
+    <pre><span class="c">// NodoArbol.java (fragmento)</span>
+public class NodoArbol&lt;T extends Identificable&gt; {
+    private final T dato;
+    private NodoArbol&lt;T&gt; padre;
+    private final List&lt;NodoArbol&lt;T&gt;&gt; hijos;
+
+    void agregarHijo(NodoArbol&lt;T&gt; hijo) {
+        if (hijo.padre != null) {
+            throw new IllegalStateException("El nodo ya tiene un padre asignado.");
+        }
+        hijo.padre = this;
+        hijos.add(hijo);
+    }
+
+    public boolean esHoja() { return hijos.isEmpty(); }
+    public int getGrado()    { return hijos.size(); }
+}</pre>
+
+    <h2>5.3 Operaciones del árbol</h2>
+    <table class="table-compact">
+        <thead><tr><th>Operación</th><th>Implementación</th><th>Resultado</th></tr></thead>
+        <tbody>
+            <tr><td>Insertar</td><td><code>insertar(idPadre, dato)</code></td><td>Valida ID único, busca el padre y agrega el hijo.</td></tr>
+            <tr><td>Buscar</td><td><code>buscar(id)</code></td><td>Recorrido preorden recursivo; devuelve el nodo o <code>null</code>.</td></tr>
+            <tr><td>Modificar</td><td><code>modificarElemento(id, ...)</code></td><td>Modifica el objeto en sitio; conserva la posición y las relaciones.</td></tr>
+            <tr><td>Eliminar</td><td><code>eliminar(id)</code></td><td>Elimina el nodo y todo su subárbol; la raíz no se puede eliminar.</td></tr>
+            <tr><td>Hijos</td><td><code>hijos(id)</code></td><td>Lista de datos de los hijos directos.</td></tr>
+            <tr><td>Padre</td><td><code>padre(id)</code></td><td>Dato del padre; <code>null</code> para la raíz.</td></tr>
+            <tr><td>Nivel</td><td><code>nivel(id)</code></td><td>Número de aristas desde la raíz; la raíz es nivel 0.</td></tr>
+            <tr><td>Altura</td><td><code>altura()</code> / <code>altura(id)</code></td><td>Máximo de aristas hasta una hoja; hoja = 0.</td></tr>
+            <tr><td>Recorridos</td><td><code>recorridoPreorden()</code>, <code>recorridoPostorden()</code>, <code>recorridoPorNiveles()</code></td><td>Listas de visitas con dato y nivel.</td></tr>
+            <tr><td>Representación</td><td><code>representacionTexto()</code></td><td>Árbol ASCII con conectores <code>|--</code> y <code>`--</code>.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>5.4 Política de eliminación</h2>
+    <div class="callout warning">
+        <strong>Política documentada.</strong> Al eliminar un nodo se elimina también todo su subárbol. No se reubican los hijos en el padre del nodo eliminado. La razón es de negocio: un área sin sector, un cargo sin área o una vacante sin cargo perderían el contexto que les da sentido. Además, las vacantes del subárbol se retiran de la red con todas sus conexiones.
+    </div>
+    <p>La operación devuelve la lista de elementos eliminados en preorden. Esa lista se usa para informar al usuario y para retirar del grafo las vacantes afectadas antes de desconectar el subárbol. La raíz está protegida: eliminarla dejaría el catálogo sin punto de partida.</p>
+
+    <h2>5.5 Recorridos</h2>
+    <p>El recorrido <strong>preorden</strong> visita el nodo y después cada hijo de izquierda a derecha. El recorrido <strong>postorden</strong> visita primero los hijos y al final el nodo; por eso la raíz aparece de última. El recorrido <strong>por niveles</strong> usa una cola: primero la raíz, luego todos los nodos del nivel 1, después los del nivel 2 y así sucesivamente. Los tres recorridos visitan los 35 nodos, pero producen órdenes distintos y responden a preguntas distintas.</p>
+    <pre><span class="c">// ArbolGeneral.java — recorrido por niveles (BFS del árbol)</span>
+public List&lt;Visita&lt;T&gt;&gt; recorridoPorNiveles() {
+    List&lt;Visita&lt;T&gt;&gt; resultado = new ArrayList&lt;&gt;();
+    if (raiz == null) return resultado;
+
+    Queue&lt;NodoArbol&lt;T&gt;&gt; cola = new LinkedList&lt;&gt;();
+    Queue&lt;Integer&gt; niveles = new LinkedList&lt;&gt;();
+    cola.add(raiz);
+    niveles.add(0);
+
+    while (!cola.isEmpty()) {
+        NodoArbol&lt;T&gt; actual = cola.poll();
+        int nivel = niveles.poll();
+        resultado.add(new Visita&lt;&gt;(actual.getDato(), nivel));
+        for (NodoArbol&lt;T&gt; hijo : actual.getHijos()) {
+            cola.add(hijo);
+            niveles.add(nivel + 1);
+        }
+    }
+    return resultado;
+}</pre>
+
+    <h2>5.6 Representación textual</h2>
+    <p>La representación textual no es una lista suelta: muestra la jerarquía con conectores y permite entender de un vistazo qué vacantes pertenecen a cada cargo. El siguiente es un extracto del catálogo real; la representación completa se obtiene con la opción 1 del menú y se incluye en el anexo de evidencias.</p>
+    <pre>[PLATAFORMA] Catálogo EmpleaRed (PLA-001)
+|-- [SECTOR] Tecnología (SEC-TI)
+|   |-- [ÁREA] Desarrollo de Software (ARE-TI-DES)
+|   |   |-- [CARGO] Desarrollador Backend (CAR-TI-BACK)
+|   |   |   |-- [VACANTE] Desarrollador Java Senior (VAC-001) | Híbrida | $8.500.000 | 5 años
+|   |   |   `-- [VACANTE] Desarrollador Full Stack (VAC-002) | Remota | $7.200.000 | 3 años
+|   |   `-- [CARGO] Ingeniero de Datos (CAR-TI-DATOS)
+|   |       `-- [VACANTE] Ingeniero de Datos (VAC-003) | Híbrida | $8.000.000 | 4 años
+|   `-- [ÁREA] Ciberseguridad (ARE-TI-CIBER)
+|       |-- [CARGO] Analista SOC (CAR-TI-SOC)
+|       |   `-- [VACANTE] Analista SOC N2 (VAC-004) | Presencial | $6.800.000 | 3 años
+|       `-- [CARGO] Pentester (CAR-TI-PENTEST)
+|           `-- [VACANTE] Pentester Web (VAC-005) | Remota | $7.500.000 | 3 años
+...</pre>
+
+    <h2>5.7 Métricas reales del catálogo</h2>
+    <table>
+        <thead><tr><th>Indicador</th><th>Valor</th><th>Verificación</th></tr></thead>
+        <tbody>
+            <tr><td>Nodos totales</td><td>35</td><td>Coincide con la suma de plataforma, sectores, áreas, cargos y vacantes.</td></tr>
+            <tr><td>Altura (aristas)</td><td>4</td><td>Ruta más larga: PLA-001 → SEC-TI → ARE-TI-DES → CAR-TI-BACK → VAC-001.</td></tr>
+            <tr><td>Niveles</td><td>5 (0 a 4)</td><td>La raíz está en el nivel 0.</td></tr>
+            <tr><td>Hojas</td><td>12</td><td>Todas las hojas son vacantes.</td></tr>
+            <tr><td>Sectores</td><td>4</td><td>Tecnología, Salud, Finanzas y Educación.</td></tr>
+            <tr><td>Vacantes</td><td>12</td><td>Coinciden con los 12 vértices de tipo VACANTE en la red.</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ============================ 6. GRAFO ============================ -->
+<div class="section">
+    <h1>06. Diseño del grafo</h1>
+    <h2>6.1 Vértices y aristas</h2>
+    <p>La red tiene tres tipos de vértice: candidato, competencia y vacante. Las vacantes son los mismos objetos que están en el árbol; los candidatos y las competencias solo existen en la red. Las aristas son dirigidas y tipadas. El tipo no es decorativo: determina qué operaciones tienen sentido y permite filtrar los recorridos y las vistas del informe.</p>
+    <table class="table-compact">
+        <thead><tr><th>Tipo de vértice</th><th>Cantidad</th><th>Atributos principales</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+            <tr><td>Candidato</td><td>11</td><td>ID, nombre, correo, ciudad, años de experiencia.</td><td>CAN-001 · Ana Torres</td></tr>
+            <tr><td>Competencia</td><td>15</td><td>ID, nombre, área de conocimiento.</td><td>COM-001 · Java</td></tr>
+            <tr><td>Vacante</td><td>12</td><td>ID, nombre, salario, modalidad, experiencia.</td><td>VAC-001 · Desarrollador Java Senior</td></tr>
+        </tbody>
+    </table>
+    <p>El grafo es no ponderado para los recorridos: cada arista cuenta como un paso. Los niveles 1 a 5 de <code>DOMINA</code> y <code>HABILITA</code> son atributos del negocio y se usan en el cálculo de compatibilidad, no en BFS ni en DFS. Esta separación evita confundir “distancia” con “nivel de dominio”.</p>
+
+    <h2>6.2 Representación con listas de adyacencia</h2>
+    <p>La clase <code>GrafoDirigido</code> mantiene dos estructuras: un mapa de vértices por ID para las búsquedas y un mapa de adyacencias desde cada vértice hacia sus aristas salientes. El índice por ID permite validar duplicados y recuperar un vértice en tiempo constante promedio; la lista de adyacencia permite recorrer los vecinos sin revisar todo el grafo.</p>
+    <pre><span class="c">// GrafoDirigido.java — estructuras internas</span>
+private final Map&lt;String, Vertice&gt; verticesPorId = new LinkedHashMap&lt;&gt;();
+private final Map&lt;Vertice, List&lt;Arista&gt;&gt; adyacencias = new LinkedHashMap&lt;&gt;();
+
+public void agregarVertice(Vertice vertice) {
+    String id = clave(vertice.getId());
+    if (verticesPorId.containsKey(id)) {
+        throw new IllegalArgumentException("Ya existe un vértice con identificador " + id + ".");
+    }
+    verticesPorId.put(id, vertice);
+    adyacencias.put(vertice, new ArrayList&lt;&gt;());
+}</pre>
+    <p>El siguiente extracto es una consulta real de la red. Ana Torres tiene grado de salida 7, grado de entrada 1 y grado total 8; sus conexiones salientes incluyen cuatro competencias, dos postulaciones y una recomendación. La vacante VAC-001, en cambio, no tiene salidas: recibe cuatro conexiones entrantes (tres competencias y una postulación).</p>
+    <pre>Vértice: Ana Torres (CAN-001) [Candidato]
+Grado de salida: 7 | Grado de entrada: 1 | Grado total: 8
+Conexiones salientes:
+  -&gt; Java (COM-001) [domina (nivel 5)]
+  -&gt; Spring Boot (COM-002) [domina (nivel 4)]
+  -&gt; SQL (COM-003) [domina (nivel 4)]
+  -&gt; Comunicación (COM-015) [domina (nivel 4)]
+  -&gt; Desarrollador Java Senior (VAC-001) [postula]
+  -&gt; Desarrollador Full Stack (VAC-002) [postula]
+  -&gt; Carlos Méndez (CAN-002) [recomienda]
+Conexiones entrantes:
+  &lt;- Diego Ramírez (CAN-004) [recomienda]
+
+Vértice: Desarrollador Java Senior (VAC-001) [Vacante]
+Grado de salida: 0 | Grado de entrada: 4 | Grado total: 4
+Conexiones entrantes:
+  &lt;- Ana Torres (CAN-001) [postula]
+  &lt;- Java (COM-001) [habilita (nivel 5)]
+  &lt;- Spring Boot (COM-002) [habilita (nivel 3)]
+  &lt;- SQL (COM-003) [habilita (nivel 4)]</pre>
+
+    <h2>6.3 Operaciones del grafo</h2>
+    <table class="table-compact">
+        <thead><tr><th>Operación</th><th>Método</th><th>Comportamiento</th></tr></thead>
+        <tbody>
+            <tr><td>Agregar vértice</td><td><code>agregarVertice</code></td><td>Rechaza IDs duplicados y crea la lista de adyacencia vacía.</td></tr>
+            <tr><td>Quitar vértice</td><td><code>eliminarVertice</code></td><td>Retira el vértice, sus aristas salientes y todas las aristas que llegaban a él.</td></tr>
+            <tr><td>Agregar arista</td><td><code>agregarArista</code></td><td>Valida origen, destino, tipo, nivel y duplicados exactos.</td></tr>
+            <tr><td>Quitar arista</td><td><code>eliminarArista</code></td><td>Elimina todas las aristas del origen hacia el destino.</td></tr>
+            <tr><td>Vecinos</td><td><code>vecinosSalida</code></td><td>Lista de destinos de las aristas salientes.</td></tr>
+            <tr><td>Conexión directa</td><td><code>conexionDirecta</code></td><td>Verifica si existe una arista directa en el sentido consultado.</td></tr>
+            <tr><td>Grados</td><td><code>gradoSalida</code>, <code>gradoEntrada</code>, <code>gradoTotal</code></td><td>Cuenta aristas salientes, entrantes y su suma.</td></tr>
+            <tr><td>BFS</td><td><code>bfs(idInicio)</code></td><td>Cola FIFO, niveles de distancia y mapa de padres.</td></tr>
+            <tr><td>DFS</td><td><code>dfs(idInicio)</code></td><td>Recursión con orden de visita y profundidad de descubrimiento.</td></tr>
+            <tr><td>Ruta más corta</td><td><code>rutaMasCorta(origen, destino)</code></td><td>Usa BFS y reconstruye el camino con los padres.</td></tr>
+            <tr><td>Ciclos</td><td><code>detectarCiclosRecomendacion()</code></td><td>DFS de colores restringido a aristas RECOMIENDA.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>6.4 BFS, DFS y reconstrucción de caminos</h2>
+    <p>BFS usa una cola. Se marca el origen con distancia 0, se encola y se procesa en orden FIFO. Cada vez que se descubre un vecino no visitado se guarda su distancia, su padre y la arista que lo descubrió. Como se exploran primero todos los vértices a distancia 1, luego los de distancia 2 y así sucesivamente, el camino reconstruido tiene el mínimo número de aristas. DFS usa recursión: visita un vértice, marca, y se hunde en el primer vecino no visitado antes de retroceder.</p>
+    <pre><span class="c">// GrafoDirigido.java — núcleo de BFS</span>
+Deque&lt;Vertice&gt; cola = new ArrayDeque&lt;&gt;();
+niveles.put(idRaiz, 0);
+padres.put(idRaiz, null);
+cola.addLast(inicio);
+
+while (!cola.isEmpty()) {
+    Vertice actual = cola.removeFirst();
+    orden.add(actual);
+    int nivelActual = niveles.get(clave(actual.getId()));
+
+    for (Arista arista : adyacencias.get(actual)) {
+        Vertice destino = arista.getDestino();
+        String idDestino = clave(destino.getId());
+        if (!niveles.containsKey(idDestino)) {
+            niveles.put(idDestino, nivelActual + 1);
+            padres.put(idDestino, clave(actual.getId()));
+            aristasPadre.put(idDestino, arista);
+            cola.addLast(destino);
+        }
+    }
+}</pre>
+
+    <h2>6.5 El problema real: compatibilidad candidato-vacante</h2>
+    <p>Además de recorrer la red, el sistema resuelve un problema de negocio: ordenar candidatos según su afinidad con una vacante. Para cada competencia exigida por la vacante se compara el nivel del candidato con el nivel requerido. La fórmula es el promedio del cumplimiento, donde una competencia ausente aporta 0 y un nivel superior al exigido se recorta a 1:</p>
+    <div class="callout">
+        <strong>Compatibilidad = (Σ min(1, nivelCandidato / nivelRequerido) / cantidadRequisitos) × 100</strong>
+    </div>
+    <p>Para VAC-001 se exigen Java nivel 5, Spring Boot nivel 3 y SQL nivel 4. Ana Torres tiene Java 5, Spring Boot 4 y SQL 4: cumple los tres y obtiene 100%. Carlos Méndez tiene Java 4, no tiene Spring Boot y tiene SQL 5: (0,8 + 0 + 1,0) / 3 = 60%. Sofía Herrera tiene Java 3, no tiene Spring Boot y SQL 4: (0,6 + 0 + 1,0) / 3 = 53,3%. El ranking se ordena de mayor a menor y se muestran las competencias faltantes y los niveles insuficientes.</p>
+    <pre><span class="c">// SistemaEmpleo.java — requisitos y cálculo</span>
+List&lt;ConexionEntrante&gt; requisitos = new ArrayList&lt;&gt;();
+for (ConexionEntrante conexion : red.aristasEntrada(idVacante)) {
+    if (conexion.getArista().getTipo() == TipoRelacion.HABILITA) {
+        requisitos.add(conexion);
+    }
+}
+
+for (ConexionEntrante requisito : requisitos) {
+    String idCompetencia = requisito.getOrigen().getId();
+    int nivelRequerido = requisito.getArista().getNivel();
+    int nivelCandidato = niveles.getOrDefault(idCompetencia, 0);
+    if (nivelCandidato == 0) {
+        faltantes.add(requisito.getOrigen().getNombre());
+    } else {
+        if (nivelCandidato &gt;= nivelRequerido) completos++;
+        suma += Math.min(1.0, nivelCandidato / (double) nivelRequerido);
+    }
+}
+double porcentaje = (suma / requisitos.size()) * 100.0;</pre>
+
+    <h2>6.6 Detección de ciclos de recomendación</h2>
+    <p>Un ciclo de recomendación ocurre cuando un candidato recomienda a otro y, siguiendo las recomendaciones, se vuelve al candidato inicial. La detección se restringe a las aristas <code>RECOMIENDA</code> porque las relaciones competencia-vacante y vacante-competencia no existen en el mismo sentido y, aunque existieran, no serían un error de negocio. El algoritmo usa DFS de colores: blanco (no visitado), gris (en la pila) y negro (terminado). Una arista hacia un vértice gris indica un ciclo; la pila permite reconstruirlo.</p>
+    <pre><span class="c">// GrafoDirigido.java — detección de ciclos con DFS de colores</span>
+for (Arista arista : adyacencias.get(actual)) {
+    if (arista.getTipo() != TipoRelacion.RECOMIENDA) continue;
+
+    Vertice destino = arista.getDestino();
+    String idDestino = clave(destino.getId());
+    int estado = color.getOrDefault(idDestino, 0);
+
+    if (estado == 0) {
+        buscarCiclos(destino, color, pila, posicion, ciclos, claves);
+    } else if (estado == 1) {
+        int inicio = posicion.get(idDestino);
+        List&lt;Vertice&gt; ciclo = new ArrayList&lt;&gt;();
+        int indice = 0;
+        for (Vertice vertice : pila) {
+            if (indice &gt;= inicio) ciclo.add(vertice);
+            indice++;
+        }
+        ciclo.add(destino);
+        if (claves.add(claveCiclo(ciclo))) ciclos.add(ciclo);
+    }
+}</pre>
+    <p>El conjunto de demostración contiene un ciclo: <code>CAN-001 → CAN-002 → CAN-003 → CAN-004 → CAN-001</code>. Al eliminar la arista <code>CAN-004 → CAN-001</code>, el ciclo desaparece y la consulta devuelve una lista vacía. Esta prueba se incluye en la sección 9.</p>
+</div>
+
+<!-- ============================ 7. DIAGRAMAS ============================ -->
+<div class="section">
+    <h1>07. Diagramas de las estructuras reales</h1>
+    <p>Los diagramas de esta sección no son dibujos genéricos: se generan automáticamente recorriendo el árbol y la lista de adyacencia de la aplicación. La clase <code>GeneradorReporte</code> produce archivos SVG con los nombres, identificadores, tipos y conexiones reales. Si se modifica el conjunto de datos y se ejecuta <code>exportar.bat</code>, los diagramas cambian con él.</p>
+    <p>El árbol se muestra en una página horizontal para conservar la legibilidad de los cinco niveles. El grafo se presenta en cuatro vistas por tipo de relación, porque dibujar las 80 aristas en una sola imagen produciría cruces ilegibles. La unión de las cuatro vistas contiene los 38 vértices y las 80 aristas.</p>
+    <div class="grid-2">
+        <div class="card"><div class="num">35</div><div class="label">nodos y 12 vacantes en el árbol</div></div>
+        <div class="card"><div class="num">80</div><div class="label">aristas en la red dirigida</div></div>
+    </div>
+    <h2>7.1 Cómo leer los diagramas</h2>
+    <ul>
+        <li><strong>Árbol:</strong> cada caja es un nodo; las líneas curvas son relaciones padre-hijo. El color indica el tipo: plataforma, sector, área, cargo o vacante.</li>
+        <li><strong>Vista DOMINA:</strong> flechas de candidato a competencia. El nivel de dominio no se dibuja para no saturar, pero está en los datos y en el cálculo de compatibilidad.</li>
+        <li><strong>Vista HABILITA:</strong> flechas de competencia a vacante; representan los requisitos de cada oferta.</li>
+        <li><strong>Vista POSTULA:</strong> flechas de candidato a vacante; representan candidaturas.</li>
+        <li><strong>Vista RECOMIENDA:</strong> flechas de candidato a candidato; el ciclo se ve como un recorrido cerrado.</li>
+    </ul>
+</div>
+
+<div class="figura-paisaje">
+    <h2>Figura 1. Árbol general del catálogo</h2>
+    <figure>
+        <img src="diagrama-arbol.svg" alt="Árbol general del catálogo EmpleaRed con 35 nodos">
+        <figcaption>Árbol real de EmpleaRed: 35 nodos, cinco niveles (raíz en nivel 0), altura de cuatro aristas y doce vacantes hoja. Cada caja muestra el nombre y el identificador; el color indica el tipo de elemento.</figcaption>
+    </figure>
+</div>
+
+<div class="figura-paisaje">
+    <h2>Figura 2. Red de talento: candidatos y competencias</h2>
+    <figure>
+        <img src="grafo-candidatos-competencias.svg" alt="Grafo de candidatos y competencias">
+        <figcaption>Vista de las 35 relaciones DOMINA. Cada flecha indica que el candidato acredita la competencia; el nivel de 1 a 5 se guarda en la arista y se usa para calcular compatibilidad.</figcaption>
+    </figure>
+</div>
+
+<div class="figura-paisaje">
+    <h2>Figura 3. Red de talento: competencias y vacantes</h2>
+    <figure>
+        <img src="grafo-competencias-vacantes.svg" alt="Grafo de competencias y vacantes">
+        <figcaption>Vista de las 26 relaciones HABILITA. Cada flecha indica que la competencia es exigida por la vacante; el nivel requerido se conserva en la arista.</figcaption>
+    </figure>
+</div>
+
+<div class="figura-paisaje">
+    <h2>Figura 4. Red de talento: postulaciones</h2>
+    <figure>
+        <img src="grafo-postulaciones.svg" alt="Grafo de postulaciones">
+        <figcaption>Vista de las 13 relaciones POSTULA. La dirección candidato → vacante es importante: una vacante no postula a un candidato.</figcaption>
+    </figure>
+</div>
+
+<div class="figura-paisaje">
+    <h2>Figura 5. Red de recomendaciones y ciclo</h2>
+    <figure>
+        <img src="grafo-recomendaciones.svg" alt="Grafo de recomendaciones entre candidatos">
+        <figcaption>Vista de las 6 relaciones RECOMIENDA. El ciclo CAN-001 → CAN-002 → CAN-003 → CAN-004 → CAN-001 se detecta con DFS de colores y se reporta en la opción 17.</figcaption>
+    </figure>
+</div>
+
+<div class="section">
+    <h2>7.2 Resultados de BFS y DFS sobre la red real</h2>
+    <p>BFS desde CAN-001 alcanza 18 de los 38 vértices. Los otros 20 no son alcanzables porque la red es dirigida: no existe una ruta desde Ana Torres hacia ellos. El candidato CAN-011 está aislado y la vacante VAC-006 pertenece al sector Salud, sin conexión con el componente de Ana Torres. La siguiente tabla muestra los niveles de distancia que produce BFS.</p>
+    <table>
+        <thead><tr><th>Nivel</th><th>Vértices descubiertos</th><th>Cantidad</th></tr></thead>
+        <tbody>
+            <tr><td>0</td><td>CAN-001 · Ana Torres</td><td>1</td></tr>
+            <tr><td>1</td><td>COM-001 Java, COM-002 Spring Boot, COM-003 SQL, COM-015 Comunicación, VAC-001, VAC-002, CAN-002 Carlos Méndez</td><td>7</td></tr>
+            <tr><td>2</td><td>VAC-003, VAC-004, VAC-008, VAC-009, COM-004 Python, CAN-003 Laura Gómez</td><td>6</td></tr>
+            <tr><td>3</td><td>VAC-005, COM-005 Análisis de datos, CAN-004 Diego Ramírez</td><td>3</td></tr>
+            <tr><td>4</td><td>COM-006 Ciberseguridad</td><td>1</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>Componente alcanzable desde CAN-001</strong></td><td><strong>18</strong></td></tr>
+        </tbody>
+    </table>
+    <p>DFS visita el mismo conjunto de 18 vértices, pero en otro orden. Mientras BFS descubre primero todas las competencias y vacantes directas de Ana, DFS se hunde en la primera rama: entra a Java, luego a VAC-001, después a VAC-002, y solo al agotar esa rama retrocede. Esta diferencia es la evidencia de que los dos recorridos no son intercambiables.</p>
+    <pre>BFS: CAN-001 → COM-001 → COM-002 → COM-003 → COM-015 → VAC-001 → VAC-002
+     → CAN-002 → VAC-003 → VAC-004 → VAC-008 → VAC-009 → COM-004 → CAN-003
+     → VAC-005 → COM-005 → CAN-004 → COM-006
+
+DFS: CAN-001 → COM-001 → VAC-001 → VAC-002 → COM-002 → COM-003 → VAC-003
+     → VAC-004 → VAC-008 → VAC-009 → COM-015 → CAN-002 → COM-004 → VAC-005
+     → CAN-003 → COM-005 → CAN-004 → COM-006</pre>
+    <p>La ruta más corta de CAN-001 a VAC-005 tiene tres aristas: <code>CAN-001 → CAN-002</code> (RECOMIENDA), <code>CAN-002 → COM-004</code> (DOMINA) y <code>COM-004 → VAC-005</code> (HABILITA). BFS la encuentra porque guarda el padre de cada vértice en el momento del descubrimiento. En cambio, no existe ruta de CAN-001 a VAC-006; la aplicación informa la ausencia y recuerda que la red es dirigida.</p>
+    <div class="callout ok">
+        <strong>Lectura del resultado.</strong> Que BFS y DFS alcancen los mismos 18 vértices no significa que hagan lo mismo. BFS responde "¿cuál es la ruta con menos conexiones?"; DFS responde "¿qué ramas existen y hasta dónde llegan?". El sistema ofrece ambos porque las dos preguntas son útiles.
+    </div>
+</div>
+
+<!-- ============================ 8. DESARROLLO ============================ -->
+<div class="section">
+    <h1>08. Desarrollo e implementación</h1>
+    <h2>8.1 Arquitectura por capas</h2>
+    <p>El proyecto separa las entidades, las estructuras, la lógica de negocio, la interacción y la generación de reportes. Esta separación permite probar el árbol y el grafo sin abrir el menú, y permite cambiar la interfaz sin reescribir las estructuras.</p>
+    <table class="table-compact">
+        <thead><tr><th>Paquete</th><th>Responsabilidad</th><th>Clases principales</th></tr></thead>
+        <tbody>
+            <tr><td><code>com.empleared.dominio</code></td><td>Entidades y contratos del negocio.</td><td><code>Plataforma</code>, <code>Sector</code>, <code>Area</code>, <code>Cargo</code>, <code>Vacante</code>, <code>Candidato</code>, <code>Competencia</code>, <code>Vertice</code>, <code>Arista</code> y <code>TipoRelacion</code>.</td></tr>
+            <tr><td><code>com.empleared.arbol</code></td><td>Árbol general y sus recorridos.</td><td><code>ArbolGeneral</code>, <code>NodoArbol</code>.</td></tr>
+            <tr><td><code>com.empleared.grafo</code></td><td>Grafo dirigido con listas de adyacencia.</td><td><code>GrafoDirigido</code>, <code>Arista</code>, <code>ConexionEntrante</code>, <code>ResultadoRecorrido</code>.</td></tr>
+            <tr><td><code>com.empleared.servicio</code></td><td>Integración, validaciones, datos demo y compatibilidad.</td><td><code>SistemaEmpleo</code>, <code>DatosDemo</code>, <code>ResultadoCompatibilidad</code>, <code>ResultadoEliminacion</code>.</td></tr>
+            <tr><td><code>com.empleared.consola</code></td><td>Entrada y salida del menú contextual.</td><td><code>Consola</code>, <code>MenuConsola</code>.</td></tr>
+            <tr><td><code>com.empleared.reporte</code></td><td>Diagramas SVG y fragmentos HTML desde datos reales.</td><td><code>GeneradorReporte</code>.</td></tr>
+            <tr><td><code>com.empleared.pruebas</code></td><td>Arnés de verificación sin dependencias.</td><td><code>PruebasSistema</code>.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>8.2 Flujo de ejecución</h2>
+    <p><code>Main</code> configura la salida UTF-8, procesa los argumentos y construye el sistema con <code>DatosDemo.crearSistemaCompleto()</code>. Ese método inicializa la raíz, registra los sectores, áreas, cargos y vacantes, agrega candidatos y competencias, y crea las 80 conexiones. Después, <code>MenuConsola</code> muestra las opciones y delega cada operación en <code>SistemaEmpleo</code>.</p>
+    <div class="flujo">
+        <div class="caja"><strong>Main</strong>Argumentos<br>UTF-8</div>
+        <div class="flecha">→</div>
+        <div class="caja"><strong>DatosDemo</strong>Semilla real<br>35 nodos / 80 aristas</div>
+        <div class="flecha">→</div>
+        <div class="caja"><strong>MenuConsola</strong>19 opciones<br>contextualizadas</div>
+        <div class="flecha">→</div>
+        <div class="caja"><strong>SistemaEmpleo</strong>Árbol + grafo<br>validaciones</div>
+    </div>
+
+    <h2>8.3 Integración de la vacante en ambas estructuras</h2>
+    <p>El método <code>agregarElemento</code> valida la relación jerárquica, inserta en el árbol y, si el elemento es una vacante, la registra como vértice de la red. Si el registro en el grafo falla, se revierte la inserción en el árbol para no dejar las estructuras desincronizadas.</p>
+    <pre><span class="c">// SistemaEmpleo.java — alta integrada</span>
+public ElementoJerarquia agregarElemento(String idPadre,
+                                         ElementoJerarquia elemento) {
+    NodoArbol&lt;ElementoJerarquia&gt; padre = catalogo.buscar(idPadre);
+    if (padre == null) {
+        throw new IllegalArgumentException("No existe el padre " + idPadre + ".");
+    }
+    validarRelacionJerarquica(padre.getDato().getTipo(), elemento.getTipo());
+
+    if (elemento instanceof Vacante vacante &amp;&amp; red.existeVertice(vacante.getId())) {
+        throw new IllegalArgumentException("La vacante ya existe en la red.");
+    }
+
+    catalogo.insertar(idPadre, elemento);
+
+    if (elemento instanceof Vacante vacante) {
+        try {
+            red.agregarVertice(vacante);
+        } catch (RuntimeException ex) {
+            catalogo.eliminar(vacante.getId());   // reversión
+            throw ex;
+        }
+    }
+    return elemento;
+}</pre>
+
+    <h2>8.4 Eliminación en cascada y consistencia</h2>
+    <p>La eliminación es la operación de integración más delicada. Primero se recolecta el subárbol, luego se retiran de la red las vacantes que contiene y finalmente se desconecta el subárbol del catálogo. El orden importa: si se eliminara primero el árbol, se perdería la lista de vacantes afectadas y sería más difícil limpiar la red.</p>
+    <pre><span class="c">// SistemaEmpleo.java — eliminación coordinada</span>
+List&lt;ElementoJerarquia&gt; subarbol = catalogo.subarbol(id);
+List&lt;Vacante&gt; vacantes = new ArrayList&lt;&gt;();
+int aristasRetiradas = 0;
+
+for (ElementoJerarquia elemento : subarbol) {
+    if (elemento instanceof Vacante vacante
+            &amp;&amp; red.existeVertice(vacante.getId())) {
+        aristasRetiradas += red.eliminarVertice(vacante.getId());
+        vacantes.add(vacante);
+    }
+}
+
+List&lt;ElementoJerarquia&gt; eliminados = catalogo.eliminar(id);
+return new ResultadoEliminacion(eliminados, vacantes, aristasRetiradas);</pre>
+    <p>La prueba de eliminación de <code>CAR-TI-PENTEST</code> confirma el comportamiento: se eliminan dos nodos del árbol (el cargo y su vacante VAC-005), se retiran tres aristas de la red y quedan 33 nodos, 37 vértices y 77 aristas. La integridad de las vacantes sigue siendo correcta.</p>
+
+    <h2>8.5 Menú contextual</h2>
+    <p>El menú tiene 19 opciones y evita el vocabulario genérico. Al registrar una vacante se pide el cargo padre, el salario, la modalidad y la experiencia; al crear una conexión se elige el tipo de relación y se muestra su significado. Los mensajes de error explican qué extremo es incorrecto y por qué.</p>
+    <pre>================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 38 vértices y 80 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------</pre>
+    <p>La salida del menú se capturó con la aplicación real y se guardó en <code>docs/evidencia-menu.txt</code>. Allí se pueden consultar el catálogo completo, el BFS por niveles, el ranking de compatibilidad y el ciclo de recomendación.</p>
+
+    <h2>8.6 Generación de diagramas desde datos reales</h2>
+    <p><code>GeneradorReporte</code> recorre el árbol para asignar coordenadas a los nodos y recorre las aristas del grafo para dibujar las flechas. El árbol se dibuja con una posición vertical proporcional a las hojas y una posición horizontal por nivel. El grafo se divide en cuatro vistas por tipo de relación para que las flechas no se crucen innecesariamente. Los SVG se generan con <code>StringBuilder</code>, sin librerías gráficas externas.</p>
+    <p>El comando <code>exportar.bat</code> ejecuta <code>Main --exportar</code> y escribe los archivos en <code>docs/</code>. El comando <code>generar-informe.bat</code> exporta los diagramas y usa Microsoft Edge en modo headless para imprimir <code>informe.html</code> como PDF. Así, el informe y la aplicación no se desincronizan.</p>
+
+    <h2>8.7 Commits progresivos</h2>
+    <p>El repositorio se construyó con commits por etapa, no con una única carga final. La siguiente tabla muestra el historial real de la rama <code>main</code>.</p>
+    <table class="table-compact">
+        <thead><tr><th>Commit</th><th>Mensaje</th><th>Contenido principal</th></tr></thead>
+        <tbody>
+            <tr><td><code>18e64c0</code></td><td>chore: inicializar repositorio y reglas de exclusión</td><td>Estructura base, <code>.gitignore</code> y <code>.gitattributes</code>.</td></tr>
+            <tr><td><code>0c67540</code></td><td>feat(dominio): modelar plataforma, sectores, cargos, vacantes y vértices</td><td>Entidades del negocio e interfaces.</td></tr>
+            <tr><td><code>39aa48c</code></td><td>feat(arbol): implementar árbol general con inserción, búsqueda, borrado y recorridos</td><td><code>ArbolGeneral</code> y <code>NodoArbol</code>.</td></tr>
+            <tr><td><code>efe3c4c</code></td><td>feat(grafo): implementar red dirigida con listas de adyacencia, BFS, DFS y ciclos</td><td><code>GrafoDirigido</code>, aristas y resultados.</td></tr>
+            <tr><td><code>1cbe49d</code></td><td>feat(servicio): integrar catálogo y red con validaciones, compatibilidad y datos demo</td><td><code>SistemaEmpleo</code> y <code>DatosDemo</code>.</td></tr>
+            <tr><td><code>dade20d</code></td><td>feat(reporte): exportar diagramas SVG desde el árbol y la red reales</td><td><code>GeneradorReporte</code>.</td></tr>
+            <tr><td><code>b165ca9</code></td><td>feat(consola): agregar menú contextual y punto de entrada de EmpleaRed</td><td><code>Main</code>, <code>Consola</code> y <code>MenuConsola</code>.</td></tr>
+            <tr><td><code>1100fd8</code></td><td>test: agregar 68 verificaciones de árbol, grafo, rutas e integración</td><td><code>PruebasSistema</code>.</td></tr>
+            <tr><td><code>3d9c0e9</code></td><td>build: agregar scripts de compilación, ejecución, pruebas y PDF</td><td>Scripts <code>.bat</code>.</td></tr>
+            <tr><td><code>b3e90a6</code></td><td>docs: documentar arquitectura, datos, menú y forma de ejecución</td><td><code>README.md</code>.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>8.8 Reproducibilidad</h2>
+    <p>Los scripts detectan <code>JAVA_HOME</code> o usan <code>javac</code>/<code>java</code> del <code>PATH</code>. La compilación usa <code>--release 17</code> y codificación UTF-8. Las pruebas se compilan en <code>out-test</code> y se ejecutan con el classpath <code>out;out-test</code>. Los scripts incluyen <code>chcp 65001</code> para que la consola de Windows muestre correctamente las tildes y la letra ñ.</p>
+    <table>
+        <thead><tr><th>Comando</th><th>Efecto</th></tr></thead>
+        <tbody>
+            <tr><td><code>compilar.bat</code></td><td>Limpia <code>out</code> y compila todas las fuentes principales con Java 17.</td></tr>
+            <tr><td><code>ejecutar.bat</code></td><td>Abre el menú interactivo; si no hay clases, compila primero.</td></tr>
+            <tr><td><code>probar.bat</code></td><td>Compila y ejecuta las 68 verificaciones.</td></tr>
+            <tr><td><code>exportar.bat</code></td><td>Genera los cinco SVG y el fragmento HTML con datos reales.</td></tr>
+            <tr><td><code>generar-informe.bat</code></td><td>Exporta los diagramas y produce <code>docs/Informe-EmpleaRed.pdf</code>.</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ============================ 9. PRUEBAS ============================ -->
+<div class="section">
+    <h1>09. Pruebas y resultados</h1>
+    <h2>9.1 Método y entorno</h2>
+    <p>Las pruebas se implementaron en <code>PruebasSistema</code>, un arnés sin JUnit ni dependencias externas. Cada sección crea un sistema nuevo con <code>DatosDemo.crearSistemaCompleto()</code> para que una prueba destructiva no altere las siguientes. La función <code>verificar(nombre, condición, esperado, obtenido)</code> imprime el resultado y acumula el total de aciertos y fallos; <code>esperarError</code> comprueba que una operación inválida lance una excepción controlada.</p>
+    <table>
+        <thead><tr><th>Elemento</th><th>Valor</th></tr></thead>
+        <tbody>
+            <tr><td>Sistema operativo</td><td>Windows (win32)</td></tr>
+            <tr><td>JDK de ejecución</td><td>OpenJDK 21.0.13.1 LTS (Temurin)</td></tr>
+            <tr><td>Compilación</td><td><code>javac --release 17 -encoding UTF-8</code></td></tr>
+            <tr><td>Dependencias</td><td>Ninguna; solo biblioteca estándar de Java</td></tr>
+            <tr><td>Verificaciones</td><td>68</td></tr>
+            <tr><td>Resultado</td><td>68 correctas, 0 fallos</td></tr>
+        </tbody>
+    </table>
+
+    <h2>9.2 Matriz de pruebas del árbol</h2>
+    <table class="table-compact">
+        <thead><tr><th>ID</th><th>Prueba</th><th>Datos</th><th>Esperado</th><th>Obtenido</th><th>Interpretación</th></tr></thead>
+        <tbody>
+            <tr><td>T-01</td><td>Tamaño del catálogo</td><td>Semilla completa</td><td>35 nodos</td><td>35 nodos</td><td>La suma de plataforma, sectores, áreas, cargos y vacantes es correcta.</td></tr>
+            <tr><td>T-02</td><td>Altura del árbol</td><td>Semilla completa</td><td>4 aristas</td><td>4 aristas</td><td>La ruta más larga tiene cuatro aristas y cinco niveles.</td></tr>
+            <tr><td>T-03</td><td>Niveles</td><td>Raíz = 0</td><td>5 niveles (0 a 4)</td><td>5 niveles</td><td>La convención de nivel se mantiene en todo el código.</td></tr>
+            <tr><td>T-04</td><td>Hojas</td><td>Semilla completa</td><td>12 vacantes</td><td>12 hojas</td><td>Todas las hojas son vacantes; no hay cargos sin oferta.</td></tr>
+            <tr><td>T-05</td><td>Buscar existente</td><td>VAC-001</td><td>Encontrado</td><td>Encontrado</td><td>La búsqueda preorden localiza la vacante.</td></tr>
+            <tr><td>T-06</td><td>Buscar inexistente</td><td>VAC-999</td><td><code>null</code></td><td><code>null</code></td><td>El sistema no confunde ausencia con excepción.</td></tr>
+            <tr><td>T-07</td><td>Padre de un cargo</td><td>CAR-TI-BACK</td><td>ARE-TI-DES</td><td>ARE-TI-DES</td><td>La referencia de padre es correcta.</td></tr>
+            <tr><td>T-08</td><td>Hijos directos</td><td>ARE-TI-DES</td><td>2 cargos</td><td>2 cargos</td><td>Un área puede tener varios cargos; no es un árbol binario.</td></tr>
+            <tr><td>T-09</td><td>Alturas de subárbol</td><td>CAR-TI-BACK / ARE-TI-DES</td><td>1 / 2 aristas</td><td>1 / 2 aristas</td><td>La altura se calcula por subárbol, no solo para la raíz.</td></tr>
+            <tr><td>T-10</td><td>Preorden y postorden</td><td>35 nodos</td><td>Raíz primero / raíz al final</td><td>Raíz primero / raíz al final</td><td>Los dos recorridos respetan su definición recursiva.</td></tr>
+            <tr><td>T-11</td><td>Recorrido por niveles</td><td>35 nodos</td><td>35 nodos y 4 sectores en nivel 1</td><td>35 nodos y 4 sectores</td><td>La cola agrupa correctamente por nivel.</td></tr>
+            <tr><td>T-12</td><td>Modificar vacante</td><td>VAC-001 → “Desarrollador Java Lead”</td><td>Cambio en árbol y grafo</td><td>Cambio en ambos</td><td>El objeto compartido mantiene la integración.</td></tr>
+            <tr><td>T-13</td><td>Insertar vacante</td><td>VAC-013 bajo CAR-TI-BACK</td><td>36 nodos, nivel 4, 39 vértices</td><td>36 / nivel 4 / 39</td><td>La vacante nueva entra al árbol y a la red.</td></tr>
+            <tr><td>T-14</td><td>Eliminar vacante nueva</td><td>VAC-013</td><td>35 nodos, 38 vértices</td><td>35 / 38</td><td>La eliminación revierte ambas estructuras.</td></tr>
+            <tr><td>T-15</td><td>Eliminar cargo con vacante</td><td>CAR-TI-PENTEST</td><td>2 nodos, 37 vértices, 77 aristas</td><td>2 / 37 / 77</td><td>Se elimina el subárbol y se retiran las 3 aristas de VAC-005.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>9.3 Matriz de pruebas del grafo</h2>
+    <table class="table-compact">
+        <thead><tr><th>ID</th><th>Prueba</th><th>Datos</th><th>Esperado</th><th>Obtenido</th><th>Interpretación</th></tr></thead>
+        <tbody>
+            <tr><td>G-01</td><td>Tamaño de la red</td><td>Semilla completa</td><td>38 vértices y 80 aristas</td><td>38 / 80</td><td>La red supera los mínimos de 12 y 18.</td></tr>
+            <tr><td>G-02</td><td>Tipos de vértice</td><td>Conteo por tipo</td><td>11 candidatos, 15 competencias, 12 vacantes</td><td>11 / 15 / 12</td><td>La red contiene los tres tipos de entidad.</td></tr>
+            <tr><td>G-03</td><td>Tipos de arista</td><td>Conteo por relación</td><td>35 / 26 / 13 / 6</td><td>35 / 26 / 13 / 6</td><td>DOMINA, HABILITA, POSTULA y RECOMIENDA están presentes.</td></tr>
+            <tr><td>G-04</td><td>Grado de CAN-001</td><td>Ana Torres</td><td>Salida 7, entrada 1, total 8</td><td>7 / 1 / 8</td><td>Es un vértice con varias conexiones y una recomendación entrante.</td></tr>
+            <tr><td>G-05</td><td>Grado de VAC-001</td><td>Desarrollador Java Senior</td><td>Salida 0, entrada 4, total 4</td><td>0 / 4 / 4</td><td>La vacante no tiene salidas; recibe tres competencias y una postulación.</td></tr>
+            <tr><td>G-06</td><td>Grado de COM-003</td><td>SQL</td><td>Salida 6, entrada 6, total 12</td><td>6 / 6 / 12</td><td>Una competencia puede conectar a muchos candidatos y vacantes.</td></tr>
+            <tr><td>G-07</td><td>Candidato aislado</td><td>CAN-011 Tomás Isaza</td><td>Grado total 0</td><td>0</td><td>El caso límite de un vértice sin conexiones está cubierto.</td></tr>
+            <tr><td>G-08</td><td>Conexión directa e inversa</td><td>CAN-001 ↔ VAC-001</td><td>Directa: true; inversa: false</td><td>true / false</td><td>La dirección de las aristas se respeta.</td></tr>
+            <tr><td>G-09</td><td>Conexión inexistente</td><td>CAN-001 → VAC-006</td><td>false</td><td>false</td><td>No toda pareja de vértices está conectada.</td></tr>
+            <tr><td>G-10</td><td>Vecinos y entradas</td><td>CAN-001 / VAC-001</td><td>7 vecinos / 4 entradas</td><td>7 / 4</td><td>Las listas de adyacencia y las consultas entrantes coinciden.</td></tr>
+            <tr><td>G-11</td><td>Agregar y quitar vértice</td><td>CAN-012 + DOMINA</td><td>39 vértices, 81 aristas; luego 38 / 80</td><td>39 / 81 → 38 / 80</td><td>El alta y la baja con una arista funcionan sin residuos.</td></tr>
+            <tr><td>G-12</td><td>Eliminar competencia</td><td>COM-003 SQL con 12 aristas</td><td>37 vértices, 68 aristas, 12 retiradas</td><td>37 / 68 / 12</td><td>Se eliminan aristas salientes y entrantes.</td></tr>
+            <tr><td>G-13</td><td>Conexión duplicada</td><td>CAN-001 → COM-001 DOMINA 5</td><td>Excepción</td><td>Excepción controlada</td><td>No se permiten aristas idénticas repetidas.</td></tr>
+            <tr><td>G-14</td><td>Dirección inválida</td><td>VAC-001 → CAN-001 POSTULA</td><td>Excepción</td><td>Excepción controlada</td><td>La validación de extremos impide relaciones incoherentes.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>9.4 Matriz de pruebas de recorridos, rutas y ciclos</h2>
+    <table class="table-compact">
+        <thead><tr><th>ID</th><th>Prueba</th><th>Datos</th><th>Esperado</th><th>Obtenido</th><th>Interpretación</th></tr></thead>
+        <tbody>
+            <tr><td>R-01</td><td>BFS alcanzables</td><td>Origen CAN-001</td><td>18 vértices</td><td>18</td><td>La red es dirigida y no todo el grafo es alcanzable.</td></tr>
+            <tr><td>R-02</td><td>Niveles BFS</td><td>CAN-001, COM-001, CAN-002, VAC-003, VAC-005, CAN-004</td><td>0, 1, 1, 2, 3, 3</td><td>0, 1, 1, 2, 3, 3</td><td>La cola descubre por capas de distancia.</td></tr>
+            <tr><td>R-03</td><td>BFS no alcanza</td><td>CAN-011 / VAC-006</td><td>false / false</td><td>false / false</td><td>El vértice aislado y la vacante de Salud quedan fuera del componente.</td></tr>
+            <tr><td>R-04</td><td>DFS mismo conjunto</td><td>Origen CAN-001</td><td>18 vértices</td><td>18</td><td>DFS y BFS visitan el mismo componente.</td></tr>
+            <tr><td>R-05</td><td>Órdenes diferentes</td><td>BFS vs. DFS</td><td>Listas distintas</td><td>Listas distintas</td><td>La estrategia de exploración cambia el orden.</td></tr>
+            <tr><td>R-06</td><td>Ruta más corta</td><td>CAN-001 → VAC-005</td><td>3 aristas</td><td>3 aristas</td><td>Camino: CAN-001 → CAN-002 → COM-004 → VAC-005.</td></tr>
+            <tr><td>R-07</td><td>Ruta inexistente</td><td>CAN-001 → VAC-006</td><td>Excepción controlada</td><td>Excepción controlada</td><td>La ausencia de camino se informa, no se inventa.</td></tr>
+            <tr><td>R-08</td><td>Ciclo de recomendación</td><td>Semilla completa</td><td>1 ciclo de 4 candidatos</td><td>1 ciclo</td><td>El ciclo es CAN-001 → CAN-002 → CAN-003 → CAN-004 → CAN-001.</td></tr>
+            <tr><td>R-09</td><td>Romper el ciclo</td><td>Eliminar CAN-004 → CAN-001</td><td>0 ciclos</td><td>0 ciclos</td><td>La detección depende de las aristas RECOMIENDA.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>9.5 Matriz de pruebas de compatibilidad e integración</h2>
+    <table class="table-compact">
+        <thead><tr><th>ID</th><th>Prueba</th><th>Datos</th><th>Esperado</th><th>Obtenido</th><th>Interpretación</th></tr></thead>
+        <tbody>
+            <tr><td>C-01</td><td>Candidatos evaluados</td><td>VAC-001</td><td>11 candidatos</td><td>11</td><td>Todos los candidatos de la red se comparan con la vacante.</td></tr>
+            <tr><td>C-02</td><td>Mejor candidato</td><td>VAC-001</td><td>CAN-001 con 100%</td><td>CAN-001 con 100,0%</td><td>Cumple Java 5/5, Spring 4/3 y SQL 4/4.</td></tr>
+            <tr><td>C-03</td><td>Segundo candidato</td><td>VAC-001</td><td>CAN-002 con 60%</td><td>CAN-002 con 60,0%</td><td>Falta Spring y Java queda en 4/5.</td></tr>
+            <tr><td>C-04</td><td>Tercer candidato</td><td>VAC-001</td><td>CAN-005 con 53,3%</td><td>CAN-005 con 53,3%</td><td>La fórmula penaliza competencias ausentes.</td></tr>
+            <tr><td>C-05</td><td>Otra vacante</td><td>VAC-010</td><td>Mejor CAN-009</td><td>CAN-009</td><td>El ranking se adapta a los requisitos de cada vacante.</td></tr>
+            <tr><td>C-06</td><td>Otra vacante</td><td>VAC-012</td><td>Mejor CAN-010</td><td>CAN-010</td><td>La compatibilidad no está codificada para una sola vacante.</td></tr>
+            <tr><td>I-01</td><td>Integridad de vacantes</td><td>12 en árbol / 12 en grafo</td><td>Integridad correcta</td><td>Integridad correcta</td><td>Los conjuntos de vacantes coinciden.</td></tr>
+            <tr><td>I-02</td><td>Misma instancia</td><td>VAC-001 en árbol y grafo</td><td>Mismo objeto</td><td>Mismo objeto</td><td>La integración no duplica la vacante.</td></tr>
+            <tr><td>I-03</td><td>Vacante nueva integrada</td><td>VAC-014 + HABILITA</td><td>Presente en árbol y grafo</td><td>Presente en ambos</td><td>El alta automática y la conexión funcionan.</td></tr>
+            <tr><td>I-04</td><td>Retiro de vacante nueva</td><td>Eliminar VAC-014</td><td>Integridad correcta</td><td>Integridad correcta</td><td>La baja deja ambas estructuras sincronizadas.</td></tr>
+            <tr><td>I-05</td><td>Jerarquía inválida</td><td>Cargo bajo sector</td><td>Excepción</td><td>Excepción controlada</td><td>La validación impide romper la jerarquía.</td></tr>
+            <tr><td>I-06</td><td>Relación inválida</td><td>Vacante DOMINA competencia</td><td>Excepción</td><td>Excepción controlada</td><td>Los tipos de los extremos se verifican antes de crear la arista.</td></tr>
+        </tbody>
+    </table>
+
+    <div class="resultado">
+        <div class="grande">68 / 68</div>
+        <div class="texto">verificaciones correctas · 0 fallos · ejecución real del 2 de diciembre de 2026</div>
+    </div>
+
+    <h2>9.6 Evidencia de ejecución</h2>
+    <p>El archivo <code>docs/evidencia-pruebas.txt</code> contiene la salida completa. Este es un extracto real:</p>
+    <pre>[OK]    Tamaño del catálogo | esperado: 35 nodos | obtenido: 35 nodos
+[OK]    Altura del árbol | esperado: 4 aristas | obtenido: 4 aristas
+[OK]    Hojas del árbol | esperado: 12 vacantes hoja | obtenido: 12 hojas
+[OK]    Preorden: primero la raíz | esperado: PLA-001 | obtenido: PLA-001
+[OK]    Postorden: raíz al final | esperado: PLA-001 | obtenido: PLA-001
+[OK]    Eliminar cargo con vacante: grafo consistente | esperado: VAC-005 fuera,
+        37 vértices, 77 aristas | obtenido: VAC-005 fuera=true, 37 vértices, 77 aristas
+[OK]    BFS: 18 vértices alcanzables | esperado: 18 | obtenido: 18
+[OK]    BFS y DFS producen órdenes diferentes | esperado: órdenes distintos | obtenido: órdenes distintos
+[OK]    Camino BFS CAN-001 -> VAC-005 | esperado: 4 vértices, 3 conexiones |
+        obtenido: 4 vértices, 3 conexiones
+[OK]    Ciclo de recomendaciones detectado | esperado: 1 ciclo de 4 candidatos |
+        obtenido: 1 ciclo(s)
+[OK]    Mejor candidato para VAC-001 | esperado: CAN-001 con 100% |
+        obtenido: CAN-001 con 100.0%
+[OK]    Integridad de vacantes | esperado: Integridad correcta | obtenido: Integridad correcta
+[OK]    Jerarquía inválida: cargo bajo sector | excepción controlada:
+        Un cargo no puede ser hijo de un sector.
+
+============================================================
+RESULTADO: 68/68 verificaciones correctas; fallos: 0
+============================================================</pre>
+
+    <h2>9.7 Prueba nueva para el video</h2>
+    <p>Para la sustentación se preparó una prueba que no forma parte de la semilla: registrar un candidato nuevo, conectarlo con una competencia y una vacante, consultar la ruta y calcular su compatibilidad. La prueba se ejecuta desde el menú, en una instancia recién iniciada, y los valores esperados se escriben antes de ejecutar.</p>
+    <table class="table-compact">
+        <thead><tr><th>Paso</th><th>Acción en el menú</th><th>Datos</th><th>Resultado esperado antes de ejecutar</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>Opción 9 → 1 (candidato)</td><td>CAN-012, María López, maria.lopez@example.com, Bogotá, 2 años</td><td>La red pasa de 38 a 39 vértices; el candidato queda sin conexiones.</td></tr>
+            <tr><td>2</td><td>Opción 10 → 1 (DOMINA)</td><td>CAN-012 → COM-004 (Python), nivel 4</td><td>Se crea una arista; CAN-012 tiene grado de salida 1; la red pasa a 81 aristas.</td></tr>
+            <tr><td>3</td><td>Opción 10 → 3 (POSTULA)</td><td>CAN-012 → VAC-002</td><td>Se crea otra arista; grado de salida 2; la red pasa a 82 aristas; VAC-002 suma una entrada.</td></tr>
+            <tr><td>4</td><td>Opción 15 (ruta más corta)</td><td>CAN-012 → VAC-005</td><td>Ruta CAN-012 → COM-004 → VAC-005, con 2 conexiones.</td></tr>
+            <tr><td>5</td><td>Opción 16 (compatibilidad)</td><td>VAC-005</td><td>CAN-012 aparece con 50,0%: cumple Python 4/4 y no tiene Ciber 4. CAN-004 sigue primero con 100%.</td></tr>
+            <tr><td>6</td><td>Opción 12 (conexiones y grado)</td><td>CAN-012</td><td>Salida 2, entrada 0, total 2; conexiones DOMINA y POSTULA.</td></tr>
+        </tbody>
+    </table>
+    <div class="callout">
+        <strong>Observación para el video.</strong> Si se ejecuta la prueba después de otras modificaciones, los totales pueden cambiar. Para comparar con los valores de esta tabla, reinicie la aplicación y use la semilla original. La prueba demuestra que la compatibilidad se calcula con las aristas entrantes de la vacante y que la ruta usa la dirección real de la red.
+    </div>
+
+    <h2>9.8 Interpretación general</h2>
+    <p>Las pruebas confirman que las estructuras funcionan de forma independiente y que la integración conserva la consistencia. Los casos límite son especialmente informativos: el candidato aislado demuestra que el grado 0 es válido; la vacante sin salidas demuestra que la dirección importa; la ruta inexistente demuestra que el sistema no inventa caminos; y la eliminación de un cargo con vacante demuestra que la cascada del árbol se coordina con la limpieza del grafo.</p>
+    <p>El resultado 68/68 no significa que el sistema sea perfecto, sino que las 68 propiedades verificadas se cumplen en el conjunto de datos y en los escenarios probados. Las limitaciones se discuten en las conclusiones.</p>
+</div>
+
+<!-- ============================ 10. PROBLEMAS ============================ -->
+<div class="section">
+    <h1>10. Problemas y decisiones</h1>
+    <p>Durante el desarrollo aparecieron problemas de compilación, de codificación, de semántica del grafo y de legibilidad de los diagramas. La siguiente tabla resume cada problema, la decisión tomada y el resultado verificable.</p>
+    <table class="table-compact">
+        <thead><tr><th>Problema</th><th>Análisis</th><th>Decisión</th><th>Resultado</th></tr></thead>
+        <tbody>
+            <tr><td>No había JDK instalado en el entorno de desarrollo.</td><td>Los scripts no podían compilar y las pruebas no se podían ejecutar.</td><td>Se usó un OpenJDK 21 portátil para compilar y ejecutar, manteniendo <code>--release 17</code> para compatibilidad.</td><td>Compilación limpia y 68 verificaciones ejecutadas.</td></tr>
+            <tr><td>Las tildes y la ñ se mostraban mal en la consola de Windows.</td><td>La consola usaba una página de código distinta de UTF-8.</td><td>Se agregó <code>chcp 65001</code> a los scripts y se configuró la salida de Java en UTF-8.</td><td>El catálogo y los mensajes se leen correctamente en la evidencia.</td></tr>
+            <tr><td>Error de compilación: “variable medicina is already defined”.</td><td>El área <code>medicina</code> y la competencia <code>medicina</code> tenían el mismo nombre en el método de carga.</td><td>Se renombraron las competencias a <code>competenciaMedicina</code>, <code>competenciaRiesgo</code>, <code>competenciaAuditoria</code> y <code>competenciaDocencia</code>.</td><td>El proyecto compila sin ambigüedades.</td></tr>
+            <tr><td>La compatibilidad lanzaba “La vacante VAC-001 no tiene competencias exigidas”.</td><td>El método leía las aristas salientes de la vacante, pero <code>HABILITA</code> llega a la vacante: competencia → vacante.</td><td>Se cambiaron los requisitos a <code>red.aristasEntrada(idVacante)</code> y se tomó el origen de cada conexión.</td><td>VAC-001 devuelve 11 candidatos y el ranking 100% / 60% / 53,3%.</td></tr>
+            <tr><td>Riesgo de dejar vacantes huérfanas en la red al eliminar un subárbol.</td><td>La operación del árbol no conoce el grafo; había que coordinar ambas estructuras.</td><td>Se recolecta el subárbol, se retiran primero las vacantes de la red y después se desconecta el árbol.</td><td>La prueba de CAR-TI-PENTEST deja 37 vértices, 77 aristas e integridad correcta.</td></tr>
+            <tr><td>Las 80 aristas no caben en un solo diagrama legible.</td><td>Una imagen única produciría cruces y etiquetas superpuestas.</td><td>Se generaron cuatro vistas por tipo de relación y se conservó la adyacencia completa en una tabla del informe.</td><td>Las figuras 2 a 5 muestran todas las aristas sin pérdida de información.</td></tr>
+            <tr><td>Un ciclo de competencia → vacante → competencia podría reportarse como error.</td><td>Ese ciclo no existe en el modelo actual, pero la detección general podría confundir relaciones estructurales con errores de negocio.</td><td>La detección se restringe a <code>RECOMIENDA</code>, que es la relación donde un ciclo sí es relevante.</td><td>Se detecta exactamente un ciclo de cuatro candidatos.</td></tr>
+            <tr><td>No se podían usar librerías externas de grafos ni un framework de pruebas.</td><td>El enunciado pide implementar las estructuras y el entorno no tiene Maven ni Gradle.</td><td>Se implementaron árbol, grafo y arnés de pruebas con la biblioteca estándar de Java.</td><td>El proyecto se compila con <code>javac</code> y no tiene dependencias.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>10.1 La lección del error de compatibilidad</h2>
+    <p>El error de compatibilidad es el ejemplo más claro de por qué las pruebas no deben limitarse a comprobar que el programa “compila”. El código compilaba y el método devolvía una excepción controlada, pero la excepción revelaba una interpretación equivocada de la dirección de la relación. La corrección fue pequeña en líneas y grande en significado: los requisitos de una vacante son las competencias que llegan a ella, no las que salen de ella.</p>
+    <div class="callout warning">
+        <strong>Decisión de diseño.</strong> Las relaciones tienen una dirección semántica. Antes de escribir una consulta se debe preguntar “¿quién es el origen y quién es el destino?”. En <code>HABILITA</code>, la competencia es el origen y la vacante es el destino; por eso los requisitos se leen en las conexiones entrantes de la vacante.
+    </div>
+</div>
+
+<!-- ============================ 11. APRENDIZAJES ============================ -->
+<div class="section">
+    <h1>11. Logros de aprendizaje</h1>
+    <p>El desarrollo de EmpleaRed permitió aplicar conceptos que en clase suelen verse por separado. Los principales aprendizajes se resumen a continuación.</p>
+    <h2>11.1 Los árboles generales no son árboles binarios</h2>
+    <p>Un sector puede tener muchas áreas y un área puede tener muchos cargos. La lista de hijos y la referencia al padre resuelven esa flexibilidad sin imponer una estructura binaria artificial. La altura y el nivel se calcularon con convenciones explícitas para evitar ambigüedades.</p>
+    <h2>11.2 La política de eliminación es una decisión de negocio</h2>
+    <p>Eliminar un nodo no es solo una operación algorítmica: también es una decisión sobre qué debe pasar con los datos dependientes. En este caso, el subárbol completo pierde sentido si se separa de su contexto, y las vacantes deben salir de la red. Documentar la política fue tan importante como implementarla.</p>
+    <h2>11.3 La dirección del grafo cambia las respuestas</h2>
+    <p>Un grafo dirigido no es un grafo no dirigido con flechas decorativas. La diferencia entre “A domina B” y “B domina A” es real; la diferencia entre “la competencia habilita la vacante” y “la vacante habilita la competencia” también. BFS y DFS respetan la dirección y, por eso, no todos los vértices son alcanzables desde cualquier origen.</p>
+    <h2>11.4 BFS y DFS responden preguntas distintas</h2>
+    <p>BFS encontró el camino con menos aristas y los niveles de distancia. DFS mostró cómo se hunde en una rama antes de retroceder. Ambos visitaron 18 vértices, pero con órdenes diferentes. Entender esa diferencia es más valioso que memorizar el código de los dos algoritmos.</p>
+    <h2>11.5 La integración de estructuras exige consistencia</h2>
+    <p>Compartir el mismo objeto de vacante entre el árbol y el grafo simplifica la actualización, pero crea la obligación de coordinar las bajas. La recolección del subárbol, la limpieza de la red y la validación de integridad fueron necesarias para que el sistema no quedara con datos huérfanos.</p>
+    <h2>11.6 Las pruebas descubren errores semánticos</h2>
+    <p>El error de compatibilidad no se detectó al compilar, sino al ejecutar una prueba con un valor esperado. Escribir el resultado esperado antes de ejecutar obliga a pensar en el significado de la operación y hace visible la diferencia entre “funciona” y “hace lo correcto”.</p>
+    <h2>11.7 La documentación también es parte del proyecto</h2>
+    <p>Los diagramas generados desde los datos reales, los scripts de compilación, el README y este informe permiten que otra persona reproduzca el trabajo. La documentación no es un adorno posterior: es una forma de verificar que las decisiones se entienden y que el sistema se puede ejecutar.</p>
+</div>
+
+<!-- ============================ 12. CONCLUSIONES ============================ -->
+<div class="section">
+    <h1>12. Conclusiones</h1>
+    <p>EmpleaRed cumple los requisitos del Caso 19. El catálogo jerárquico tiene 35 nodos, cinco niveles y doce vacantes hoja; la red tiene 38 vértices y 80 conexiones; las operaciones del árbol y del grafo están implementadas y verificadas; el menú usa terminología del dominio; y el informe incluye diagramas generados desde las estructuras reales.</p>
+    <p>La decisión de usar dos estructuras fue acertada. El árbol representa la pertenencia exclusiva y la organización del catálogo; el grafo representa las relaciones muchos-a-muchos entre candidatos, competencias y vacantes. La integración mediante objetos compartidos y la eliminación coordinada mantienen la consistencia sin mezclar las responsabilidades de cada estructura.</p>
+    <p>Los resultados de las pruebas respaldan la implementación: 68 verificaciones correctas, incluyendo casos límite como un candidato aislado, una vacante sin salidas, una ruta inexistente y un ciclo de recomendaciones. El error de compatibilidad detectado durante las pruebas muestra el valor de verificar el significado de los resultados, no solo la ausencia de excepciones.</p>
+
+    <h2>12.1 Cumplimiento de requisitos</h2>
+    <table>
+        <thead><tr><th>Requisito</th><th>Evidencia</th><th>Estado</th></tr></thead>
+        <tbody>
+            <tr><td>Árbol general de al menos 15 nodos, varios niveles, no todos hijos de la raíz.</td><td>35 nodos, 5 niveles, 4 sectores, 12 vacantes hoja.</td><td>✔ Cumplido</td></tr>
+            <tr><td>Grafo dirigido con listas de adyacencia, al menos 12 vértices y 18 conexiones.</td><td>38 vértices y 80 aristas en <code>Map&lt;Vertice, List&lt;Arista&gt;&gt;</code>.</td><td>✔ Cumplido</td></tr>
+            <tr><td>Operaciones del árbol: insertar, buscar, modificar, eliminar con política, hijos, padre, nivel, altura, dos recorridos y representación textual.</td><td>Sección 5 y pruebas T-01 a T-15.</td><td>✔ Cumplido</td></tr>
+            <tr><td>Operaciones del grafo: agregar y quitar vértices y aristas, vecinos, conexión directa, grados, BFS con cola, DFS y algoritmo real.</td><td>Sección 6 y pruebas G-01 a R-09.</td><td>✔ Cumplido</td></tr>
+            <tr><td>Integración y organización por capas.</td><td>Paquetes separados, <code>SistemaEmpleo</code>, validación de integridad.</td><td>✔ Cumplido</td></tr>
+            <tr><td>Menú contextualizado.</td><td>19 opciones con vocabulario de empleo.</td><td>✔ Cumplido</td></tr>
+            <tr><td>Pruebas con datos, esperado, obtenido e interpretación.</td><td>Sección 9 con 50 filas representativas y evidencia completa.</td><td>✔ Cumplido</td></tr>
+            <tr><td>Repositorio público con commits progresivos y PDF.</td><td>Repositorio en GitHub y este informe.</td><td>✔ Cumplido</td></tr>
+            <tr><td>Video individual de sustentación.</td><td>Pendiente de grabación y publicación.</td><td>◐ Pendiente</td></tr>
+        </tbody>
+    </table>
+
+    <h2>12.2 Limitaciones</h2>
+    <ul>
+        <li>Los datos viven en memoria; al cerrar la aplicación se pierden los cambios. No hay base de datos ni archivo de persistencia.</li>
+        <li>La interfaz es de consola. No hay autenticación, roles, concurrencia ni validación de correo electrónico más allá del formato básico.</li>
+        <li>La compatibilidad usa una fórmula simple de promedio ponderado por requisitos. No considera experiencia, salario, ubicación ni preferencias del candidato.</li>
+        <li>El grafo no es ponderado para BFS/DFS; los niveles de dominio son atributos, no pesos de camino.</li>
+        <li>El cálculo del grado de entrada recorre todas las aristas; para 38 vértices es adecuado, pero una red mucho más grande requeriría un índice inverso.</li>
+    </ul>
+
+    <h2>12.3 Trabajo futuro</h2>
+    <ul>
+        <li>Persistir el catálogo y la red en una base de datos relacional o en archivos JSON.</li>
+        <li>Agregar una interfaz web o de escritorio y separar la capa de presentación de la lógica.</li>
+        <li>Convertir la compatibilidad en un algoritmo multicriterio con pesos configurables.</li>
+        <li>Incorporar pesos a las aristas para calcular rutas de menor costo, no solo de menor número de conexiones.</li>
+        <li>Migrar el arnés de pruebas a JUnit y agregar pruebas de propiedades y de rendimiento.</li>
+    </ul>
+
+    <div class="callout ok">
+        <strong>Conclusión final.</strong> El proyecto demuestra que un árbol general y un grafo dirigido pueden convivir en una misma aplicación cuando la lógica de negocio define con claridad qué problema resuelve cada estructura y cómo se mantiene la consistencia entre ambas.
+    </div>
+</div>
+
+<!-- ============================ 13. REFERENCIAS ============================ -->
+<div class="section">
+    <h1>13. Referencias</h1>
+    <p class="small">Las referencias se presentan en orden alfabético. Los enlaces se consultaron durante el desarrollo del proyecto.</p>
+    <div class="anexo-lista">
+        <p>Cormen, T. H., Leiserson, C. E., Rivest, R. L., &amp; Stein, C. (2009). <em>Introduction to Algorithms</em> (3rd ed.). MIT Press.</p>
+        <p>GitHub. (2025). <em>GitHub Docs: About repositories</em>. https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories</p>
+        <p>OpenJDK. (2026). <em>OpenJDK: The Java Development Kit</em>. https://openjdk.org/</p>
+        <p>Oracle. (2024a). <em>Java SE 17 API Specification</em>. https://docs.oracle.com/en/java/javase/17/docs/api/</p>
+        <p>Oracle. (2024b). <em>The Java Tutorials: Collections</em>. https://docs.oracle.com/javase/tutorial/collections/</p>
+        <p>Sedgewick, R., &amp; Wayne, K. (2011). <em>Algorithms</em> (4th ed.). Addison-Wesley.</p>
+        <p>Weiss, M. A. (2013). <em>Data Structures and Algorithm Analysis in Java</em> (3rd ed.). Pearson.</p>
+        <p>Documento de la asignatura Estructura de Datos. (2026). <em>Examen final de asignatura, Unidad 4, Caso 19: Plataforma de Empleo</em>. Material de clase.</p>
+    </div>
+
+    <h2>13.1 Nota sobre herramientas</h2>
+    <p>El código se escribió en Java y se compiló con <code>javac</code>. Los diagramas se generaron con código Java que escribe SVG; el PDF se produjo imprimiendo el informe HTML con Microsoft Edge en modo headless. Git y GitHub se usaron para el control de versiones y la publicación. No se utilizaron librerías externas de árboles, grafos ni generación de PDF dentro de la aplicación Java.</p>
+</div>
+
+<!-- ============================ 14. ENLACES Y ANEXOS ============================ -->
+<div class="section">
+    <h1>14. Enlaces y anexos</h1>
+    <h2>14.1 Enlaces del proyecto</h2>
+    <table>
+        <thead><tr><th>Recurso</th><th>Enlace</th><th>Estado</th></tr></thead>
+        <tbody>
+            <tr><td>Repositorio público</td><td><a href="https://github.com/JuanJoPV01/empleared-plataforma-empleo">https://github.com/JuanJoPV01/empleared-plataforma-empleo</a></td><td>Publicado</td></tr>
+            <tr><td>Video de sustentación</td><td>Pendiente de grabación y publicación</td><td>Pendiente</td></tr>
+            <tr><td>Informe PDF</td><td><code>docs/Informe-EmpleaRed.pdf</code></td><td>Generado</td></tr>
+            <tr><td>Diagramas SVG</td><td><code>docs/diagrama-arbol.svg</code>, <code>docs/grafo-*.svg</code></td><td>Generados desde la aplicación</td></tr>
+            <tr><td>Evidencia de pruebas</td><td><code>docs/evidencia-pruebas.txt</code></td><td>Salida completa</td></tr>
+            <tr><td>Evidencia del menú</td><td><code>docs/evidencia-menu.txt</code></td><td>Catálogo, BFS, compatibilidad y ciclo</td></tr>
+            <tr><td>Evidencia de conexiones</td><td><code>docs/evidencia-conexiones.txt</code></td><td>Grados y adyacencia de CAN-001 y VAC-001</td></tr>
+        </tbody>
+    </table>
+
+    <h2>14.2 Cómo reproducir el proyecto</h2>
+    <pre># 1. Tener JDK 17 o superior
+java -version
+javac -version
+
+# 2. Compilar
+compilar.bat
+
+# 3. Ejecutar el menú
+ejecutar.bat
+
+# 4. Ejecutar las pruebas
+probar.bat
+
+# 5. Regenerar diagramas e informe
+generar-informe.bat</pre>
+    <p>Si el JDK no está en el <code>PATH</code>, configure <code>JAVA_HOME</code> antes de ejecutar los scripts. En Windows:</p>
+    <pre>set JAVA_HOME=C:\ruta\al\jdk-21</pre>
+
+    <h2>14.3 Anexo A. Extracto de la evidencia de pruebas</h2>
+    <pre>PRUEBAS DEL ÁRBOL
+[OK]    Tamaño del catálogo | esperado: 35 nodos | obtenido: 35 nodos
+[OK]    Altura del árbol | esperado: 4 aristas | obtenido: 4 aristas
+[OK]    Niveles del árbol | esperado: 5 niveles (0 a 4) | obtenido: 5 niveles
+[OK]    Hojas del árbol | esperado: 12 vacantes hoja | obtenido: 12 hojas
+[OK]    Buscar inexistente VAC-999 | esperado: null | obtenido: null
+[OK]    Padre de CAR-TI-BACK | esperado: ARE-TI-DES | obtenido: ARE-TI-DES
+[OK]    Hijos de ARE-TI-DES | esperado: 2 cargos | obtenido: 2 cargos
+[OK]    Insertar VAC-013 también en el grafo | esperado: 39 vértices | obtenido: 39 vértices
+[OK]    Eliminar cargo con vacante: subárbol | esperado: 2 nodos eliminados, 33 restantes
+[OK]    Eliminar cargo con vacante: grafo consistente | esperado: VAC-005 fuera,
+        37 vértices, 77 aristas | obtenido: VAC-005 fuera=true, 37 vértices, 77 aristas
+
+PRUEBAS DEL GRAFO
+[OK]    Vértices de la red | esperado: 38 | obtenido: 38
+[OK]    Aristas de la red | esperado: 80 | obtenido: 80
+[OK]    Grado de CAN-001 | esperado: salida 7, entrada 1, total 8
+[OK]    Grado de VAC-001 | esperado: salida 0, entrada 4, total 4
+[OK]    Candidato aislado CAN-011 | esperado: grado 0 | obtenido: grado 0
+[OK]    Conexión directa CAN-001 -> VAC-001 | esperado: true | obtenido: true
+[OK]    Conexión inversa VAC-001 -> CAN-001 | esperado: false | obtenido: false
+[OK]    Eliminar competencia con 12 conexiones | esperado: 12 aristas, 37 vértices, 68 aristas
+
+PRUEBAS DE BFS Y DFS
+[OK]    BFS: 18 vértices alcanzables | esperado: 18 | obtenido: 18
+[OK]    BFS: niveles de distancia | esperado: 0, 1, 1, 2, 3, 3 | obtenido: 0, 1, 1, 2, 3, 3
+[OK]    DFS: mismo conjunto alcanzable | esperado: 18 | obtenido: 18
+[OK]    BFS y DFS producen órdenes diferentes | esperado: órdenes distintos | obtenido: órdenes distintos
+[OK]    Camino BFS CAN-001 -> VAC-005 | esperado: 4 vértices, 3 conexiones
+
+PRUEBAS DE COMPATIBILIDAD
+[OK]    Mejor candidato para VAC-001 | esperado: CAN-001 con 100% | obtenido: CAN-001 con 100.0%
+[OK]    Segundo candidato para VAC-001 | esperado: CAN-002 con 60% | obtenido: CAN-002 con 60.0%
+
+RESULTADO: 68/68 verificaciones correctas; fallos: 0</pre>
+
+    <h2>14.4 Anexo B. Glosario breve</h2>
+    <table class="table-compact">
+        <thead><tr><th>Término</th><th>Definición en este proyecto</th></tr></thead>
+        <tbody>
+            <tr><td>Árbol general</td><td>Estructura jerárquica en la que cada nodo puede tener cualquier número de hijos.</td></tr>
+            <tr><td>Altura</td><td>Número máximo de aristas desde un nodo hasta una hoja; la hoja tiene altura 0.</td></tr>
+            <tr><td>Nivel</td><td>Número de aristas desde la raíz hasta un nodo; la raíz está en nivel 0.</td></tr>
+            <tr><td>Lista de adyacencia</td><td>Representación del grafo que guarda, para cada vértice, la lista de sus aristas salientes.</td></tr>
+            <tr><td>BFS</td><td>Recorrido en anchura; usa una cola y descubre por niveles de distancia.</td></tr>
+            <tr><td>DFS</td><td>Recorrido en profundidad; explora una rama hasta el fondo antes de retroceder.</td></tr>
+            <tr><td>Grado de entrada</td><td>Número de aristas que llegan a un vértice.</td></tr>
+            <tr><td>Grado de salida</td><td>Número de aristas que salen de un vértice.</td></tr>
+            <tr><td>Compatibilidad</td><td>Porcentaje que mide el cumplimiento de los requisitos de una vacante por parte de un candidato.</td></tr>
+        </tbody>
+    </table>
+
+    <div class="no-break">
+        <h2>14.5 Declaración de originalidad</h2>
+        <p>El código, los datos, los diagramas y este informe se elaboraron para el Caso 19 de la asignatura Estructura de Datos. Las fuentes consultadas se listan en la sección 13. El repositorio público permite verificar la evolución del proyecto mediante sus commits.</p>
+        <div class="firma">
+            [NOMBRE COMPLETO DEL ESTUDIANTE]<br>
+            Código: [CÓDIGO]<br>
+            [CIUDAD], [FECHA]
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 38 vértices y 80 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+=== Registrar elemento de la red ===
+1. Candidato
+2. Competencia
+0. Volver
+Tipo de vértice: ID: Nombre: Correo: Ciudad: Años de experiencia: [OK] Candidato registrado: [CANDIDATO] María López (CAN-012) | Bogotá | 2 años
+Vértice agregado a la red. Aún no tiene conexiones; use la opción 10 para relacionarlo.
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 39 vértices y 80 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+=== Crear conexión laboral ===
+1. DOMINA      candidato -> competencia   (nivel 1-5)
+2. HABILITA    competencia -> vacante     (nivel 1-5)
+3. POSTULA     candidato -> vacante
+4. RECOMIENDA  candidato -> candidato
+0. Volver
+Tipo de relación: Significado: El candidato acredita una competencia con un nivel de dominio.
+ID del vértice origen: ID del vértice destino: Nivel (1-5): [OK] Conexión creada: CAN-012 --> COM-004 [domina (nivel 4)]
+Grado de salida de CAN-012: 1 | Grado de entrada de COM-004: 4
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 39 vértices y 81 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+=== Crear conexión laboral ===
+1. DOMINA      candidato -> competencia   (nivel 1-5)
+2. HABILITA    competencia -> vacante     (nivel 1-5)
+3. POSTULA     candidato -> vacante
+4. RECOMIENDA  candidato -> candidato
+0. Volver
+Tipo de relación: Significado: El candidato presenta su candidatura a la vacante.
+ID del vértice origen: ID del vértice destino: [OK] Conexión creada: CAN-012 --> VAC-002 [postula]
+Grado de salida de CAN-012: 2 | Grado de entrada de VAC-002: 6
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 39 vértices y 82 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+=== Buscar ruta más corta ===
+ID del vértice origen: ID del vértice destino: [OK] Ruta encontrada con 2 conexiones.
+Camino: María López (CAN-012) -> Python (COM-004) -> Pentester Web (VAC-005)
+
+Detalle de las conexiones:
+  1. [Candidato] María López (CAN-012) --[domina (nivel 4)]--> [Competencia] Python (COM-004)
+  2. [Competencia] Python (COM-004) --[habilita (nivel 4)]--> [Vacante] Pentester Web (VAC-005)
+
+La ruta se reconstruyó con los padres guardados por BFS, por lo que tiene el mínimo número de aristas.
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 39 vértices y 82 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+=== Compatibilidad candidato-vacante ===
+ID de la vacante: Vacante: Pentester Web
+Fórmula: promedio del nivel alcanzado frente al nivel exigido en cada competencia; una competencia ausente aporta 0.
+
+#    Candidato                       %  Cubiertas   Nivel OK
+--------------------------------------------------------------------------
+1    Diego Ramírez              100,0%       2/2        2/2 
+2    Laura Gómez                 50,0%       1/2        1/2 
+3    María López                 50,0%       1/2        1/2 
+4    Carlos Méndez               37,5%       1/2        0/2 
+5    Sofía Herrera               37,5%       1/2        0/2 
+6    Ana Torres                   0,0%       0/2        0/2 
+7    Andrés Peña                  0,0%       0/2        0/2 
+8    Camila Duarte                0,0%       0/2        0/2 
+9    Julián Ospina                0,0%       0/2        0/2 
+10   Miguel Castro                0,0%       0/2        0/2 
+11   Tomás Isaza                  0,0%       0/2        0/2 
+12   Valentina Ríos               0,0%       0/2        0/2 
+
+Mejor coincidencia: Diego Ramírez (100,0%).
+Candidatos evaluados: 12.
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 39 vértices y 82 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+=== Consultar conexiones y grado ===
+ID del vértice: Vértice: María López (CAN-012) [Candidato]
+Grado de salida: 2 | Grado de entrada: 0 | Grado total: 2
+Conexiones salientes:
+  -> Python (COM-004) [domina (nivel 4)]
+  -> Desarrollador Full Stack (VAC-002) [postula]
+Conexiones entrantes:
+  (ninguna)
+
+================================================================================
+  EMPLEARED - PLATAFORMA DE EMPLEO
+  Sectores, áreas, cargos y vacantes conectados con el talento
+================================================================================
+Catálogo: 35 nodos | Red: 39 vértices y 82 conexiones
+--------------------------------------------------------------------------------
+ 1. Ver catálogo jerárquico (árbol)
+ 2. Registrar sector / área / cargo / vacante
+ 3. Buscar elemento del catálogo
+ 4. Modificar elemento del catálogo
+ 5. Eliminar elemento del catálogo (subárbol)
+ 6. Consultar hijos, padre, nivel y altura
+ 7. Recorridos del árbol
+ 8. Ver red de talento (adyacencias)
+ 9. Registrar candidato o competencia
+10. Crear conexión laboral
+11. Eliminar conexión
+12. Consultar conexiones y grado
+13. Ejecutar BFS
+14. Ejecutar DFS
+15. Buscar ruta más corta
+16. Calcular compatibilidad con una vacante
+17. Detectar ciclos de recomendación
+18. Mostrar información completa del sistema
+ 0. Salir
+--------------------------------------------------------------------------------
+Seleccione una opción: 
+Gracias por usar EmpleaRed.
