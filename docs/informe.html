@@ -1263,24 +1263,7 @@ Catálogo: 35 nodos | Red: 38 vértices y 80 conexiones
 RESULTADO: 68/68 verificaciones correctas; fallos: 0
 ============================================================</pre>
 
-    <h2>9.7 Prueba nueva para el video</h2>
-    <p>Para la sustentación se preparó una prueba que no forma parte de la semilla: registrar un candidato nuevo, conectarlo con una competencia y una vacante, consultar la ruta y calcular su compatibilidad. La prueba se ejecuta desde el menú, en una instancia recién iniciada, y los valores esperados se escriben antes de ejecutar.</p>
-    <table class="table-compact">
-        <thead><tr><th>Paso</th><th>Acción en el menú</th><th>Datos</th><th>Resultado esperado antes de ejecutar</th></tr></thead>
-        <tbody>
-            <tr><td>1</td><td>Opción 9 → 1 (candidato)</td><td>CAN-012, María López, maria.lopez@example.com, Bogotá, 2 años</td><td>La red pasa de 38 a 39 vértices; el candidato queda sin conexiones.</td></tr>
-            <tr><td>2</td><td>Opción 10 → 1 (DOMINA)</td><td>CAN-012 → COM-004 (Python), nivel 4</td><td>Se crea una arista; CAN-012 tiene grado de salida 1; la red pasa a 81 aristas.</td></tr>
-            <tr><td>3</td><td>Opción 10 → 3 (POSTULA)</td><td>CAN-012 → VAC-002</td><td>Se crea otra arista; grado de salida 2; la red pasa a 82 aristas; VAC-002 suma una entrada.</td></tr>
-            <tr><td>4</td><td>Opción 15 (ruta más corta)</td><td>CAN-012 → VAC-005</td><td>Ruta CAN-012 → COM-004 → VAC-005, con 2 conexiones.</td></tr>
-            <tr><td>5</td><td>Opción 16 (compatibilidad)</td><td>VAC-005</td><td>CAN-012 aparece con 50,0%: cumple Python 4/4 y no tiene Ciber 4. CAN-004 sigue primero con 100%.</td></tr>
-            <tr><td>6</td><td>Opción 12 (conexiones y grado)</td><td>CAN-012</td><td>Salida 2, entrada 0, total 2; conexiones DOMINA y POSTULA.</td></tr>
-        </tbody>
-    </table>
-    <div class="callout">
-        <strong>Observación para el video.</strong> Si se ejecuta la prueba después de otras modificaciones, los totales pueden cambiar. Para comparar con los valores de esta tabla, reinicie la aplicación y use la semilla original. La prueba demuestra que la compatibilidad se calcula con las aristas entrantes de la vacante y que la ruta usa la dirección real de la red.
-    </div>
-
-    <h2>9.8 Interpretación general</h2>
+    <h2>9.7 Interpretación general</h2>
     <p>Las pruebas confirman que las estructuras funcionan de forma independiente y que la integración conserva la consistencia. Los casos límite son especialmente informativos: el candidato aislado demuestra que el grado 0 es válido; la vacante sin salidas demuestra que la dirección importa; la ruta inexistente demuestra que el sistema no inventa caminos; y la eliminación de un cargo con vacante demuestra que la cascada del árbol se coordina con la limpieza del grafo.</p>
     <p>El resultado 68/68 no significa que el sistema sea perfecto, sino que las 68 propiedades verificadas se cumplen en el conjunto de datos y en los escenarios probados. Las limitaciones se discuten en las conclusiones.</p>
 </div>
