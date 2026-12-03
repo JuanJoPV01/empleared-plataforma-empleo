@@ -199,7 +199,7 @@ public class GeneradorReporte {
                 .append(f(y - 3)).append("\" ")
                 .append("font-family=\"Segoe UI, Arial, sans-serif\" font-size=\"13\" ")
                 .append("font-weight=\"600\" fill=\"#ffffff\">")
-                .append(esc(recortar(elemento.getNombre(), 28))).append("</text>");
+                .append(esc(recortar(elemento.getNombre(), 31))).append("</text>");
         sb.append("<text x=\"").append(f(x + 9)).append("\" y=\"")
                 .append(f(y + 13)).append("\" ")
                 .append("font-family=\"Segoe UI, Arial, sans-serif\" font-size=\"9.5\" ")
