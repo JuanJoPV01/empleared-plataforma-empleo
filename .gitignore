@@ -1,0 +1,24 @@
+# Compilados
+out/
+out-test/
+*.class
+
+# Archivos temporales de los scripts
+fuentes.txt
+fuentes-test.txt
+
+# Entornos de desarrollo
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+
+# JDK portable local (no se versiona)
+jdk/
+jdk-*/
