@@ -172,7 +172,7 @@ RESULTADO: 68/68 verificaciones correctas; fallos: 0
 - Informe PDF: [`docs/Informe-EmpleaRed.pdf`](docs/Informe-EmpleaRed.pdf)
 - Diagramas generados desde la aplicación: [`docs/`](docs/)
 - Repositorio: <https://github.com/JuanJoPV01/empleared-plataforma-empleo>
-- Video de sustentación: pendiente de publicación.
+- Video de sustentación: <https://drive.google.com/file/d/1t00hlOX4mZb_QVPExpybxhnfLHn2y7bf/view?usp=sharing>
 
 ## Autor
 
