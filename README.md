@@ -172,10 +172,12 @@ RESULTADO: 68/68 verificaciones correctas; fallos: 0
 - Informe PDF: [`docs/Informe-EmpleaRed.pdf`](docs/Informe-EmpleaRed.pdf)
 - Diagramas generados desde la aplicación: [`docs/`](docs/)
 - Repositorio: <https://github.com/JuanJoPV01/empleared-plataforma-empleo>
-- Video de sustentación: pendiente de grabación.
+- Video de sustentación: pendiente de publicación.
 
 ## Autor
 
-- **[Nombre completo del estudiante]** — código [pendiente]
+- **Juan Jose Puello Valdez** — código 7502510043
+- Programa: Ingeniería de Software
+- Universidad de Cartagena
 - Asignatura: Estructura de Datos
 - Caso 19: Plataforma de Empleo
